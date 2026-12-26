@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Free Static QR Code Generator That Never Expires · QRLocal</title>
+    <meta name="description" content="Create a free static QR code in your browser. The payload lives in the image, so the code never expires and nothing is uploaded." />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0b0d11" />
+    <link rel="canonical" href="https://jinkimshcn.github.io/qr-local/guides/free-static-qr-code-never-expires.html" />
+    <link rel="alternate" hreflang="en" href="https://jinkimshcn.github.io/qr-local/guides/free-static-qr-code-never-expires.html" />
+    <link rel="alternate" hreflang="ko" href="https://jinkimshcn.github.io/qr-local/guides/free-static-qr-code-never-expires-kr.html" />
+    <link rel="alternate" hreflang="x-default" href="https://jinkimshcn.github.io/qr-local/guides/free-static-qr-code-never-expires.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://jinkimshcn.github.io/qr-local/guides/free-static-qr-code-never-expires.html" />
+    <meta property="og:title" content="QRLocal" />
+    <meta property="og:description" content="Create a free static QR code in your browser. The payload lives in the image, so the code never expires and nothing is uploaded." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://jinkimshcn.github.io/qr-local/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Static QR Code Generator That Never Expires" />
+    <meta name="twitter:description" content="Create a free static QR code in your browser. The payload lives in the image, so the code never expires and nothing is uploaded." />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../src/styles.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","url":"https://jinkimshcn.github.io/qr-local/guides/free-static-qr-code-never-expires.html","mainEntity":[{"@type":"Question","name":"Does a static QR code expire?","acceptedAnswer":{"@type":"Answer","text":"No. The payload is stored in the image itself. The code keeps working as long as the destination still exists."}},{"@type":"Question","name":"Can I change the URL later?","acceptedAnswer":{"@type":"Answer","text":"A static code cannot be retargeted. Print a new image if the destination changes. That is the tradeoff for never depending on a redirect host."}},{"@type":"Question","name":"Does QRLocal upload the text I type?","acceptedAnswer":{"@type":"Answer","text":"No. Generation runs in the browser. There is no server upload and no runtime API call."}}]}</script>
+  </head>
+  <body class="guide-page">
+    <a class="skip" href="#guide-main">Skip to guide</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand-block">
+          <a class="brand" href="../?lang=en">QRLocal</a>
+          <div class="privacy">100% Local · Static QR Never Expires · Zero Server Uploads</div>
+        </div>
+        <div class="top-actions">
+          <span class="badge">No runtime network calls</span>
+          <a class="lang-btn" href="./free-static-qr-code-never-expires-kr.html">한국어</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="guide-main">
+      <article class="landing">
+        <p class="landing-kicker">Static QR guide</p>
+        <h1>Free Static QR Code Generator That Never Expires</h1>
+        <p class="landing-lead">A static QR code stores the destination in the pixels. There is no tracking redirect, so the code keeps working without a subscription or an expiry clock.</p>
+        <p class="landing-actions">
+          <a class="btn btn-primary jump-btn" href="../?tab=qr&lang=en">Open URL &amp; Text QR</a>
+          <a class="btn" href="../?lang=en">QRLocal</a>
+        </p>
+        <section>
+          <h2>Top 3 root causes</h2>
+          <div class="cause-grid">
+            <article class="cause-card">
+              <h3>Dynamic QR services expire</h3>
+              <p>Many free generators wrap your URL in a short redirect. When the trial ends, the printed code still scans but lands on a dead page.</p>
+              <p class="cause-index">Cause 1</p>
+            </article>
+<article class="cause-card">
+              <h3>Uploading a menu or Wi-Fi poster is unnecessary</h3>
+              <p>A static code can hold a URL or plain text directly. The image is the record, so a printer or slide deck does not need a vendor account.</p>
+              <p class="cause-index">Cause 2</p>
+            </article>
+<article class="cause-card">
+              <h3>Low contrast and tiny quiet zones fail scans</h3>
+              <p>A code can be static and still fail if the quiet zone is missing or the colors are too close. Keep a clear margin and dark-on-light contrast.</p>
+              <p class="cause-index">Cause 3</p>
+            </article>
+          </div>
+        </section>
+        <section>
+          <h2>How to do this locally</h2>
+          <ol class="steps">
+            <li>Open URL &amp; Text QR and paste the destination or message.</li>
+<li>Choose error correction, colors, quiet zone, and an optional center badge.</li>
+<li>Download a 1024px PNG or SVG. The file stays on your device.</li>
+          </ol>
+        </section>
+        <section class="faq">
+          <h2>FAQ</h2>
+          <details>
+            <summary>Does a static QR code expire?</summary>
+            <p>No. The payload is stored in the image itself. The code keeps working as long as the destination still exists.</p>
+          </details>
+<details>
+            <summary>Can I change the URL later?</summary>
+            <p>A static code cannot be retargeted. Print a new image if the destination changes. That is the tradeoff for never depending on a redirect host.</p>
+          </details>
+<details>
+            <summary>Does QRLocal upload the text I type?</summary>
+            <p>No. Generation runs in the browser. There is no server upload and no runtime API call.</p>
+          </details>
+        </section>
+        <section class="related-guides">
+          <h2>Related guides</h2>
+          <ul>
+            <li><a href="./wifi-qr-code-generator-offline.html">Offline Wi-Fi QR Code Generator</a></li>
+<li><a href="./vcard-business-card-qr-local.html">Local vCard Business Card QR Generator</a></li>
+<li><a href="./bulk-csv-qr-code-generator-zip.html">Bulk CSV to QR Code ZIP Generator</a></li>
+            <li><a href="../?lang=en">Back to QRLocal home</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        QRLocal never uploads payloads, images, or CSV files.
+        · <a href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer">SheetFix Local</a>
+        · <a href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer">DevClean Local</a>
+        · <a href="https://jinkimshcn.github.io/imgclean-local/" target="_blank" rel="noopener noreferrer">ImgClean Local</a>
+        · <a href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer">PDF Local</a>
+        · <a href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a>
+      </div>
+    </footer>
+  </body>
+</html>
