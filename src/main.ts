@@ -3,29 +3,41 @@ import { GUIDES } from './guides-data';
 import { errorMessage, t, type StringKey } from './i18n';
 import { isBarcodeFormat, validateBarcode, type BarcodeFormat } from './lib/barcode';
 import { SAMPLE_BULK_CSV } from './lib/csv';
+import { downloadBlob, downloadText } from './lib/download';
 import { describePayload } from './lib/payload';
 import { contrastRatio, validateQrOptions, type EccLevel, type QrOptions } from './lib/qr';
+import { drawQrToCanvas, qrToPngBlob, qrToSvg } from './lib/render-qr';
 import {
-  barcodeToPngBlob,
-  barcodeToSvg,
-  downloadBlob,
-  downloadText,
-  drawBarcodeToCanvas,
-  drawQrToCanvas,
-  qrToPngBlob,
-  qrToSvg
-} from './lib/render';
-import { LANG_KEY, SISTER_LINKS, TABS, type Lang, type TabId } from './lib/site';
+  LANG_KEY,
+  SISTER_LINKS,
+  TABS,
+  sisterHref,
+  storeFooterHref,
+  storeResultHref,
+  type Lang,
+  type TabId
+} from './lib/site';
 import { encodeStructured, type StructuredKind } from './lib/structured';
-import { buildBulkZip, generateBulkPreview, type BulkPreviewItem } from './lib/zip';
+import { yieldToMain } from './lib/yield';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+
+type BulkPreviewItem = {
+  label: string;
+  content: string;
+  line: number;
+  file: string;
+  dataUrl: string;
+};
 
 let lang: Lang = 'en';
 let tab: TabId = 'qr';
 let kind: StructuredKind = 'wifi';
 let bulkItems: BulkPreviewItem[] = [];
 let lastDecoded = '';
+let announceTimer = 0;
+let barcodeModule: Promise<typeof import('./lib/render-barcode')> | null = null;
+let zipModule: Promise<typeof import('./lib/zip')> | null = null;
 
 function isLang(value: string | null): value is Lang {
   return value === 'en' || value === 'ko';
@@ -63,6 +75,10 @@ function applyI18n(): void {
     const key = node.dataset.i18n as StringKey;
     if (key) node.textContent = t(lang, key);
   });
+  document.querySelectorAll<HTMLElement>('[data-i18n-aria]').forEach((node) => {
+    const key = node.dataset.i18nAria as StringKey;
+    if (key) node.setAttribute('aria-label', t(lang, key));
+  });
   document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-i18n-placeholder]').forEach((node) => {
     const key = node.dataset.i18nPlaceholder as StringKey;
     if (key) node.placeholder = t(lang, key);
@@ -71,23 +87,55 @@ function applyI18n(): void {
   $('lang-ko').setAttribute('aria-pressed', String(lang === 'ko'));
 }
 
+function announce(message: string, tone: 'ok' | 'error' | 'warn' | '' = ''): void {
+  window.clearTimeout(announceTimer);
+  if (!message || message === '…') return;
+  announceTimer = window.setTimeout(() => {
+    const polite = $('live-polite');
+    const alert = $('live-alert');
+    if (tone === 'error') {
+      polite.textContent = '';
+      alert.textContent = message;
+      return;
+    }
+    alert.textContent = '';
+    polite.textContent = message;
+  }, 350);
+}
+
 function setStatus(id: string, message: string, tone: 'ok' | 'error' | 'warn' | '' = ''): void {
   const node = $(id);
   node.textContent = message;
   node.className = `status${tone ? ` ${tone}` : ''}`;
+  if (tone === 'error' || tone === 'warn' || (tone === 'ok' && message)) announce(message, tone);
 }
 
-function setTab(next: TabId): void {
+function loadBarcode() {
+  barcodeModule ??= import('./lib/render-barcode');
+  return barcodeModule;
+}
+
+function loadZip() {
+  zipModule ??= import('./lib/zip');
+  return zipModule;
+}
+
+async function setTab(next: TabId): Promise<void> {
   tab = next;
   document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((button) => {
-    button.setAttribute('aria-selected', String(button.dataset.tab === tab));
+    const selected = button.dataset.tab === tab;
+    button.setAttribute('aria-selected', String(selected));
+    button.tabIndex = selected ? 0 : -1;
   });
   document.querySelectorAll<HTMLElement>('[data-panel]').forEach((panel) => {
-    panel.classList.toggle('active', panel.dataset.panel === tab);
+    const active = panel.dataset.panel === tab;
+    panel.classList.toggle('active', active);
+    panel.hidden = !active;
   });
   syncUrl();
   fitQrCanvas($('qr-canvas') as HTMLCanvasElement);
   fitQrCanvas($('structured-canvas') as HTMLCanvasElement);
+  await renderActiveTab();
 }
 
 function setKind(next: StructuredKind): void {
@@ -131,7 +179,7 @@ async function renderQr(): Promise<void> {
   }
   try {
     const canvas = $('qr-canvas') as HTMLCanvasElement;
-    await drawQrToCanvas(canvas, options, 1024);
+    await drawQrToCanvas(canvas, options, 512);
     fitQrCanvas(canvas);
     const contrast = contrastRatio(options.fg, options.bg);
     if (contrast < 3) setStatus('qr-status', t(lang, 'lowContrast'), 'warn');
@@ -198,7 +246,7 @@ async function renderStructured(): Promise<QrOptions | null> {
   };
   $('structured-payload').textContent = encoded.payload;
   const canvas = $('structured-canvas') as HTMLCanvasElement;
-  await drawQrToCanvas(canvas, options, 1024);
+  await drawQrToCanvas(canvas, options, 512);
   fitQrCanvas(canvas);
   setStatus('structured-status', '', 'ok');
   return options;
@@ -218,7 +266,7 @@ function barcodeOptions() {
   };
 }
 
-function renderBarcode(): string | null {
+async function renderBarcode(): Promise<string | null> {
   const options = barcodeOptions();
   const checked = validateBarcode(options.format, options.value);
   if (!checked.ok || !checked.normalized) {
@@ -226,6 +274,7 @@ function renderBarcode(): string | null {
     return null;
   }
   try {
+    const { drawBarcodeToCanvas } = await loadBarcode();
     drawBarcodeToCanvas($('barcode-canvas') as HTMLCanvasElement, { ...options, value: checked.normalized });
     const appended = checked.normalized !== options.value.trim() && checked.checkDigit;
     setStatus(
@@ -240,16 +289,35 @@ function renderBarcode(): string | null {
   }
 }
 
+function updateBulkNextStep(visible: boolean): void {
+  const next = $('bulk-next');
+  next.hidden = !visible;
+  if (!visible) return;
+  ($('cta-sheetfix') as HTMLAnchorElement).href = sisterHref(
+    'https://jinkimshcn.github.io/sheetfix-local/',
+    lang,
+    'bulk_csv'
+  );
+  ($('cta-devclean') as HTMLAnchorElement).href = sisterHref(
+    'https://jinkimshcn.github.io/devclean-local/',
+    lang,
+    'bulk_csv'
+  );
+  ($('cta-store-result') as HTMLAnchorElement).href = storeResultHref(lang, 'bulk_csv');
+}
+
 async function renderBulk(): Promise<void> {
   const csv = ($('bulk-csv') as HTMLTextAreaElement).value;
   const grid = $('bulk-grid');
   grid.replaceChildren();
   bulkItems = [];
+  updateBulkNextStep(false);
   if (!csv.trim()) {
     setStatus('bulk-status', t(lang, 'emptyPreview'));
     return;
   }
   setStatus('bulk-status', '…');
+  const { generateBulkPreview } = await loadZip();
   const preview = await generateBulkPreview(csv, {
     ecc: 'M',
     fg: '#111111',
@@ -274,6 +342,7 @@ async function renderBulk(): Promise<void> {
   }
   const extra = preview.truncated ? ` · ${t(lang, 'truncated')}` : '';
   setStatus('bulk-status', `${preview.items.length} ${t(lang, 'rowsReady')}${extra}`, preview.truncated ? 'warn' : 'ok');
+  updateBulkNextStep(preview.items.length > 0);
 }
 
 async function handleScanFile(file: Blob): Promise<void> {
@@ -308,6 +377,13 @@ async function handleScanFile(file: Blob): Promise<void> {
   }
 }
 
+async function renderActiveTab(): Promise<void> {
+  if (tab === 'qr') await renderQr();
+  else if (tab === 'structured') await renderStructured();
+  else if (tab === 'barcode') await renderBarcode();
+  else if (tab === 'bulk' && ($('bulk-csv') as HTMLTextAreaElement).value.trim()) await renderBulk();
+}
+
 function fillGuides(): void {
   const list = $('guide-list');
   list.replaceChildren();
@@ -333,12 +409,19 @@ function fillFooter(): void {
   footer.append(sister);
   for (const item of SISTER_LINKS) {
     const link = document.createElement('a');
-    link.href = item.href;
+    link.href = sisterHref(item.href, lang, 'footer');
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.textContent = item.label;
     footer.append(link);
   }
+  const store = document.createElement('a');
+  store.href = storeFooterHref(lang);
+  store.target = '_blank';
+  store.rel = 'noopener noreferrer';
+  store.textContent = t(lang, 'store');
+  footer.append(store);
+  updateBulkNextStep(bulkItems.length > 0);
 }
 
 function defaultDateTimeLocal(offsetMinutes: number): string {
@@ -347,19 +430,35 @@ function defaultDateTimeLocal(offsetMinutes: number): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
-function bind(): void {
-  document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((button) => {
-    button.addEventListener('click', () => setTab(button.dataset.tab as TabId));
+function bindTabs(): void {
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+  tabs.forEach((button) => {
+    button.addEventListener('click', () => void setTab(button.dataset.tab as TabId));
+    button.addEventListener('keydown', (event) => {
+      const index = tabs.indexOf(button);
+      let next = index;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      const target = tabs[next];
+      target.focus();
+      void setTab(target.dataset.tab as TabId);
+    });
   });
+}
+
+function bind(): void {
+  bindTabs();
   $('lang-en').addEventListener('click', () => {
     lang = 'en';
     applyI18n();
     fillGuides();
     fillFooter();
     syncUrl();
-    void renderQr();
-    void renderStructured();
-    renderBarcode();
+    void renderActiveTab();
   });
   $('lang-ko').addEventListener('click', () => {
     lang = 'ko';
@@ -367,9 +466,7 @@ function bind(): void {
     fillGuides();
     fillFooter();
     syncUrl();
-    void renderQr();
-    void renderStructured();
-    renderBarcode();
+    void renderActiveTab();
   });
 
   ['qr-text', 'qr-ecc', 'qr-fg', 'qr-bg', 'qr-margin', 'qr-badge'].forEach((id) => {
@@ -404,16 +501,18 @@ function bind(): void {
   });
 
   ['barcode-format', 'barcode-value', 'barcode-width', 'barcode-height', 'barcode-fg', 'barcode-text'].forEach((id) => {
-    $(id).addEventListener('input', () => renderBarcode());
+    $(id).addEventListener('input', () => void renderBarcode());
   });
   $('barcode-png').addEventListener('click', async () => {
-    const normalized = renderBarcode();
+    const normalized = await renderBarcode();
     if (!normalized) return;
+    const { barcodeToPngBlob } = await loadBarcode();
     downloadBlob(await barcodeToPngBlob({ ...barcodeOptions(), value: normalized }), 'qrlocal-barcode.png');
   });
-  $('barcode-svg').addEventListener('click', () => {
-    const normalized = renderBarcode();
+  $('barcode-svg').addEventListener('click', async () => {
+    const normalized = await renderBarcode();
     if (!normalized) return;
+    const { barcodeToSvg } = await loadBarcode();
     downloadText(barcodeToSvg({ ...barcodeOptions(), value: normalized }), 'qrlocal-barcode.svg', 'image/svg+xml');
   });
 
@@ -435,8 +534,10 @@ function bind(): void {
   $('bulk-zip').addEventListener('click', async () => {
     if (!bulkItems.length) await renderBulk();
     if (!bulkItems.length) return;
+    const { buildBulkZip } = await loadZip();
     const zip = await buildBulkZip(bulkItems, { ecc: 'M', fg: '#111111', bg: '#ffffff', margin: 4 });
     downloadBlob(zip, 'qrlocal-bulk.zip');
+    updateBulkNextStep(true);
   });
 
   const drop = $('scan-drop');
@@ -473,7 +574,7 @@ function bind(): void {
   });
 }
 
-function init(): void {
+async function init(): Promise<void> {
   lang = readLang();
   tab = readTab();
   ($('cal-start') as HTMLInputElement).value = defaultDateTimeLocal(60);
@@ -482,10 +583,8 @@ function init(): void {
   fillGuides();
   fillFooter();
   bind();
-  setTab(tab);
-  void renderQr();
-  void renderStructured();
-  renderBarcode();
+  await yieldToMain();
+  await setTab(tab);
 }
 
-init();
+void init();

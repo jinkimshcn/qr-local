@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GUIDES } from '../src/guides-data.ts';
+import { CSP_POLICY, SISTER_LINKS, sisterHref, storeFooterHref } from '../src/lib/site.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://jinkimshcn.github.io/qr-local';
@@ -50,6 +51,8 @@ function renderGuide(guide) {
     <title>${escapeHtml(guide.title)} · QRLocal</title>
     <meta name="description" content="${escapeHtml(guide.description)}" />
     <meta name="robots" content="index,follow" />
+    <meta http-equiv="Content-Security-Policy" content="${CSP_POLICY}" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#0b0d11" />
     <link rel="canonical" href="${pageUrl(guide.slug)}" />
     <link rel="alternate" hreflang="${guide.lang}" href="${pageUrl(guide.slug)}" />
@@ -85,7 +88,7 @@ function renderGuide(guide) {
         </div>
       </div>
     </header>
-    <main class="wrap" id="guide-main">
+    <main class="wrap" id="guide-main" tabindex="-1">
       <article class="landing">
         <p class="landing-kicker">${escapeHtml(guide.kicker)}</p>
         <h1>${escapeHtml(guide.title)}</h1>
@@ -125,23 +128,25 @@ function renderGuide(guide) {
             )
             .join('\n')}
         </section>
-        <section class="related-guides">
+        <nav class="related-guides" aria-label="${guide.lang === 'ko' ? '관련 가이드' : 'Related guides'}">
           <h2>${guide.lang === 'ko' ? '관련 가이드' : 'Related guides'}</h2>
           <ul>
             ${related.map((item) => `<li><a href="./${item.slug}.html">${escapeHtml(item.title)}</a></li>`).join('\n')}
             <li><a href="${home}">${guide.lang === 'ko' ? 'QRLocal 홈' : 'Back to QRLocal home'}</a></li>
           </ul>
-        </section>
+        </nav>
       </article>
     </main>
     <footer class="footer">
       <div class="wrap">
         ${guide.lang === 'ko' ? 'QRLocal은 내용, 이미지, CSV를 서버로 보내지 않습니다.' : 'QRLocal never uploads payloads, images, or CSV files.'}
-        · <a href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer">SheetFix Local</a>
-        · <a href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer">DevClean Local</a>
-        · <a href="https://jinkimshcn.github.io/imgclean-local/" target="_blank" rel="noopener noreferrer">ImgClean Local</a>
-        · <a href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer">PDF Local</a>
-        · <a href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a>
+        <nav class="footer-links" aria-label="${guide.lang === 'ko' ? '같은 로컬 도구' : 'Sister local tools'}">
+        ${SISTER_LINKS.map(
+          (item) =>
+            `<a href="${sisterHref(item.href, guide.lang, 'footer')}" target="_blank" rel="noopener noreferrer">${item.label}</a>`
+        ).join('\n        ')}
+        <a href="${storeFooterHref(guide.lang)}" target="_blank" rel="noopener noreferrer">${guide.lang === 'ko' ? 'Gumroad 스토어' : 'Gumroad Store'}</a>
+        </nav>
       </div>
     </footer>
   </body>
