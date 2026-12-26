@@ -6,6 +6,8 @@
     <title>Local vCard Business Card QR Generator · QRLocal</title>
     <meta name="description" content="Create a vCard QR for a business card in the browser. Name, phone, email, org, and URL stay on your device." />
     <meta name="robots" content="index,follow" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#0b0d11" />
     <link rel="canonical" href="https://jinkimshcn.github.io/qr-local/guides/vcard-business-card-qr-local.html" />
     <link rel="alternate" hreflang="en" href="https://jinkimshcn.github.io/qr-local/guides/vcard-business-card-qr-local.html" />
@@ -41,7 +43,7 @@
         </div>
       </div>
     </header>
-    <main class="wrap" id="guide-main">
+    <main class="wrap" id="guide-main" tabindex="-1">
       <article class="landing">
         <p class="landing-kicker">vCard QR guide</p>
         <h1>Local vCard Business Card QR Generator</h1>
@@ -93,7 +95,7 @@
             <p>No. The vCard text is encoded locally and never sent to a server.</p>
           </details>
         </section>
-        <section class="related-guides">
+        <nav class="related-guides" aria-label="Related guides">
           <h2>Related guides</h2>
           <ul>
             <li><a href="./free-static-qr-code-never-expires.html">Free Static QR Code Generator That Never Expires</a></li>
@@ -101,17 +103,20 @@
 <li><a href="./bulk-csv-qr-code-generator-zip.html">Bulk CSV to QR Code ZIP Generator</a></li>
             <li><a href="../?lang=en">Back to QRLocal home</a></li>
           </ul>
-        </section>
+        </nav>
       </article>
     </main>
     <footer class="footer">
       <div class="wrap">
         QRLocal never uploads payloads, images, or CSV files.
-        · <a href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer">SheetFix Local</a>
-        · <a href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer">DevClean Local</a>
-        · <a href="https://jinkimshcn.github.io/imgclean-local/" target="_blank" rel="noopener noreferrer">ImgClean Local</a>
-        · <a href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer">PDF Local</a>
-        · <a href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a>
+        <nav class="footer-links" aria-label="Sister local tools">
+        <a href="https://jinkimshcn.github.io/sheetfix-local/?utm_source=qr-local&utm_medium=sister_cta&utm_campaign=footer&utm_content=en" target="_blank" rel="noopener noreferrer">SheetFix Local</a>
+        <a href="https://jinkimshcn.github.io/devclean-local/?utm_source=qr-local&utm_medium=sister_cta&utm_campaign=footer&utm_content=en" target="_blank" rel="noopener noreferrer">DevClean Local</a>
+        <a href="https://jinkimshcn.github.io/imgclean-local/?utm_source=qr-local&utm_medium=sister_cta&utm_campaign=footer&utm_content=en" target="_blank" rel="noopener noreferrer">ImgClean Local</a>
+        <a href="https://jinkimshcn.github.io/pdf-local/?utm_source=qr-local&utm_medium=sister_cta&utm_campaign=footer&utm_content=en" target="_blank" rel="noopener noreferrer">PDF Local</a>
+        <a href="https://jinkimshcn.github.io/kbeauty-local/?utm_source=qr-local&utm_medium=sister_cta&utm_campaign=footer&utm_content=en" target="_blank" rel="noopener noreferrer">K-Beauty Local</a>
+        <a href="https://jinkim6.gumroad.com/?utm_source=qr-local&utm_medium=footer_cta&utm_campaign=store_home&utm_content=en" target="_blank" rel="noopener noreferrer">Gumroad Store</a>
+        </nav>
       </div>
     </footer>
   </body>

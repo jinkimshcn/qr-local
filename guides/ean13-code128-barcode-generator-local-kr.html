@@ -6,6 +6,8 @@
     <title>로컬 EAN-13·CODE128 바코드 생성기 · QRLocal</title>
     <meta name="description" content="CODE128, EAN-13, UPC-A, CODE39, ITF-14 바코드를 로컬에서 만들고 체크섬을 바로 검사합니다." />
     <meta name="robots" content="index,follow" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#0b0d11" />
     <link rel="canonical" href="https://jinkimshcn.github.io/qr-local/guides/ean13-code128-barcode-generator-local-kr.html" />
     <link rel="alternate" hreflang="ko" href="https://jinkimshcn.github.io/qr-local/guides/ean13-code128-barcode-generator-local-kr.html" />
@@ -41,7 +43,7 @@
         </div>
       </div>
     </header>
-    <main class="wrap" id="guide-main">
+    <main class="wrap" id="guide-main" tabindex="-1">
       <article class="landing">
         <p class="landing-kicker">바코드 가이드</p>
         <h1>로컬 EAN-13·CODE128 바코드 생성기</h1>
@@ -93,7 +95,7 @@
             <p>아니요. 검사와 그리기는 브라우저에서 실행되고 PNG 또는 SVG는 기기에 남습니다.</p>
           </details>
         </section>
-        <section class="related-guides">
+        <nav class="related-guides" aria-label="관련 가이드">
           <h2>관련 가이드</h2>
           <ul>
             <li><a href="./free-static-qr-code-never-expires-kr.html">만료 없는 무료 정적 QR 코드 생성기</a></li>
@@ -101,17 +103,20 @@
 <li><a href="./vcard-business-card-qr-local-kr.html">로컬 명함 vCard QR 생성기</a></li>
             <li><a href="../?lang=ko">QRLocal 홈</a></li>
           </ul>
-        </section>
+        </nav>
       </article>
     </main>
     <footer class="footer">
       <div class="wrap">
         QRLocal은 내용, 이미지, CSV를 서버로 보내지 않습니다.
-        · <a href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer">SheetFix Local</a>
-        · <a href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer">DevClean Local</a>
-        · <a href="https://jinkimshcn.github.io/imgclean-local/" target="_blank" rel="noopener noreferrer">ImgClean Local</a>
-        · <a href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer">PDF Local</a>
-        · <a href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a>
+        <nav class="footer-links" aria-label="같은 로컬 도구">
+        <a href="https://jinkimshcn.github.io/sheetfix-local/?utm_source=qr-local&utm_medium=sister_cta&utm_campaign=footer&utm_content=kr" target="_blank" rel="noopener noreferrer">SheetFix Local</a>
+        <a href="https://jinkimshcn.github.io/devclean-local/?utm_source=qr-local&utm_medium=sister_cta&utm_campaign=footer&utm_content=kr" target="_blank" rel="noopener noreferrer">DevClean Local</a>
+        <a href="https://jinkimshcn.github.io/imgclean-local/?utm_source=qr-local&utm_medium=sister_cta&utm_campaign=footer&utm_content=kr" target="_blank" rel="noopener noreferrer">ImgClean Local</a>
+        <a href="https://jinkimshcn.github.io/pdf-local/?utm_source=qr-local&utm_medium=sister_cta&utm_campaign=footer&utm_content=kr" target="_blank" rel="noopener noreferrer">PDF Local</a>
+        <a href="https://jinkimshcn.github.io/kbeauty-local/?utm_source=qr-local&utm_medium=sister_cta&utm_campaign=footer&utm_content=kr" target="_blank" rel="noopener noreferrer">K-Beauty Local</a>
+        <a href="https://jinkim6.gumroad.com/?utm_source=qr-local&utm_medium=footer_cta&utm_campaign=store_home&utm_content=kr" target="_blank" rel="noopener noreferrer">Gumroad 스토어</a>
+        </nav>
       </div>
     </footer>
   </body>

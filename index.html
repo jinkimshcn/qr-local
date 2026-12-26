@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="google-site-verification" content="mxK98tR5WlJCBDQMYTrxXlJ8VPRVt_---oWSYVXvLMU" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>QRLocal · Free Static QR Code, Barcode & Bulk CSV Studio | Never Expires, 100% Local</title>
     <meta name="description" content="Generate static QR codes, Wi-Fi and vCard QR, CODE128/EAN-13 barcodes, and bulk CSV-to-QR ZIPs entirely in the browser. Codes never expire. Zero server uploads." />
     <meta name="robots" content="index,follow" />
@@ -65,6 +67,8 @@
   </head>
   <body>
     <a class="skip" href="#tool" data-i18n="skip">Skip to tool</a>
+    <div id="live-polite" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+    <div id="live-alert" class="visually-hidden" role="alert"></div>
     <header class="topbar">
       <div class="wrap topbar-inner">
         <div class="brand-block">
@@ -87,16 +91,18 @@
         <p data-i18n="tagline">Static QR codes, barcodes, and bulk CSV packs generated entirely in this browser.</p>
       </section>
 
-      <div id="tool">
-        <div class="tabs" role="tablist" aria-label="Tools">
-          <button class="tab" role="tab" id="tab-qr" data-tab="qr" aria-selected="true" data-i18n="tabQr">URL & Text QR</button>
-          <button class="tab" role="tab" id="tab-structured" data-tab="structured" aria-selected="false" data-i18n="tabStructured">Wi-Fi · vCard · Email</button>
-          <button class="tab" role="tab" id="tab-barcode" data-tab="barcode" aria-selected="false" data-i18n="tabBarcode">Barcode</button>
-          <button class="tab" role="tab" id="tab-bulk" data-tab="bulk" aria-selected="false" data-i18n="tabBulk">Bulk CSV → ZIP</button>
-          <button class="tab" role="tab" id="tab-scan" data-tab="scan" aria-selected="false" data-i18n="tabScan">Decode</button>
-        </div>
+      <div id="tool" tabindex="-1">
+        <nav aria-label="Tools" data-i18n-aria="toolsNav">
+          <div class="tabs" role="tablist" aria-label="Tools" data-i18n-aria="toolsNav">
+            <button class="tab" role="tab" id="tab-qr" data-tab="qr" aria-controls="panel-qr" aria-selected="true" data-i18n="tabQr">URL & Text QR</button>
+            <button class="tab" role="tab" id="tab-structured" data-tab="structured" aria-controls="panel-structured" aria-selected="false" data-i18n="tabStructured">Wi-Fi · vCard · Email</button>
+            <button class="tab" role="tab" id="tab-barcode" data-tab="barcode" aria-controls="panel-barcode" aria-selected="false" data-i18n="tabBarcode">Barcode</button>
+            <button class="tab" role="tab" id="tab-bulk" data-tab="bulk" aria-controls="panel-bulk" aria-selected="false" data-i18n="tabBulk">Bulk CSV → ZIP</button>
+            <button class="tab" role="tab" id="tab-scan" data-tab="scan" aria-controls="panel-scan" aria-selected="false" data-i18n="tabScan">Decode</button>
+          </div>
+        </nav>
 
-        <section class="panel active" id="panel-qr" data-panel="qr">
+        <section class="panel active" id="panel-qr" data-panel="qr" role="tabpanel" aria-labelledby="tab-qr">
           <p class="lead" data-i18n="qrLead"></p>
           <div class="layout">
             <div class="stack">
@@ -141,14 +147,14 @@
             </div>
             <aside class="preview-card">
               <strong data-i18n="preview">Preview</strong>
-              <div class="preview-frame"><div class="qr-box"><canvas id="qr-canvas" width="1024" height="1024"></canvas></div></div>
+              <div class="preview-frame"><div class="qr-box"><canvas id="qr-canvas" width="512" height="512"></canvas></div></div>
               <span class="meta" data-i18n="payload">Encoded payload</span>
               <pre class="payload" id="qr-payload"></pre>
             </aside>
           </div>
         </section>
 
-        <section class="panel" id="panel-structured" data-panel="structured">
+        <section class="panel" id="panel-structured" data-panel="structured" role="tabpanel" aria-labelledby="tab-structured">
           <p class="lead" data-i18n="structuredLead"></p>
           <div class="row" id="kind-row">
             <button class="kind-btn" type="button" data-kind="wifi" aria-pressed="true" data-i18n="kindWifi">Wi-Fi</button>
@@ -157,7 +163,7 @@
             <button class="kind-btn" type="button" data-kind="email" aria-pressed="false" data-i18n="kindEmail">Email</button>
             <button class="kind-btn" type="button" data-kind="calendar" aria-pressed="false" data-i18n="kindCalendar">Calendar</button>
           </div>
-          <div class="layout" style="margin-top:14px">
+          <div class="layout layout-spaced">
             <div class="stack">
               <div class="stack" data-kind-form="wifi">
                 <div class="field"><label for="wifi-ssid" data-i18n="ssid">SSID</label><input id="wifi-ssid" type="text" value="QRLocal-Guest" /></div>
@@ -211,14 +217,14 @@
             </div>
             <aside class="preview-card">
               <strong data-i18n="preview">Preview</strong>
-              <div class="preview-frame"><div class="qr-box"><canvas id="structured-canvas" width="1024" height="1024"></canvas></div></div>
+              <div class="preview-frame"><div class="qr-box"><canvas id="structured-canvas" width="512" height="512"></canvas></div></div>
               <span class="meta" data-i18n="payload">Encoded payload</span>
               <pre class="payload" id="structured-payload"></pre>
             </aside>
           </div>
         </section>
 
-        <section class="panel" id="panel-barcode" data-panel="barcode">
+        <section class="panel" id="panel-barcode" data-panel="barcode" role="tabpanel" aria-labelledby="tab-barcode">
           <p class="lead" data-i18n="barcodeLead"></p>
           <div class="layout">
             <div class="stack">
@@ -260,7 +266,7 @@
           </div>
         </section>
 
-        <section class="panel" id="panel-bulk" data-panel="bulk">
+        <section class="panel" id="panel-bulk" data-panel="bulk" role="tabpanel" aria-labelledby="tab-bulk">
           <p class="lead" data-i18n="bulkLead"></p>
           <div class="stack">
             <div class="field">
@@ -275,10 +281,18 @@
             <p class="status" id="bulk-status"></p>
             <strong data-i18n="previewGrid">Preview grid</strong>
             <div class="bulk-grid" id="bulk-grid"></div>
+            <aside class="next-step" id="bulk-next" hidden>
+              <p data-i18n="nextStepBulk">CSV ready. Clean encoding in SheetFix Local or convert CSV and JSON in DevClean Local — still fully local.</p>
+              <div class="toolbar">
+                <a class="btn" id="cta-sheetfix" target="_blank" rel="noopener noreferrer" data-i18n="nextSheetfix">Clean CSV in SheetFix Local</a>
+                <a class="btn" id="cta-devclean" target="_blank" rel="noopener noreferrer" data-i18n="nextDevclean">Convert CSV in DevClean Local</a>
+                <a class="btn" id="cta-store-result" target="_blank" rel="noopener noreferrer" data-i18n="nextStore">Browse the Gumroad store</a>
+              </div>
+            </aside>
           </div>
         </section>
 
-        <section class="panel" id="panel-scan" data-panel="scan">
+        <section class="panel" id="panel-scan" data-panel="scan" role="tabpanel" aria-labelledby="tab-scan">
           <p class="lead" data-i18n="scanLead"></p>
           <div class="layout">
             <div class="stack">
@@ -310,7 +324,7 @@
     <footer class="footer">
       <div class="wrap">
         <div data-i18n="footerNote">QRLocal never uploads payloads, images, or CSV files.</div>
-        <div class="footer-links" id="footer-links"></div>
+        <nav class="footer-links" id="footer-links" aria-label="Sister local tools" data-i18n-aria="sisterNav"></nav>
       </div>
     </footer>
     <script type="module" src="/src/main.ts"></script>
