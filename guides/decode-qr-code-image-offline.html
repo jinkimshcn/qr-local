@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Decode a QR Code Image Offline · QRLocal</title>
+    <meta name="description" content="Drop or paste a QR or barcode image and decode the payload offline. No upload, no camera required." />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0b0d11" />
+    <link rel="canonical" href="https://jinkimshcn.github.io/qr-local/guides/decode-qr-code-image-offline.html" />
+    <link rel="alternate" hreflang="en" href="https://jinkimshcn.github.io/qr-local/guides/decode-qr-code-image-offline.html" />
+    <link rel="alternate" hreflang="ko" href="https://jinkimshcn.github.io/qr-local/guides/decode-qr-code-image-offline-kr.html" />
+    <link rel="alternate" hreflang="x-default" href="https://jinkimshcn.github.io/qr-local/guides/decode-qr-code-image-offline.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://jinkimshcn.github.io/qr-local/guides/decode-qr-code-image-offline.html" />
+    <meta property="og:title" content="QRLocal" />
+    <meta property="og:description" content="Drop or paste a QR or barcode image and decode the payload offline. No upload, no camera required." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://jinkimshcn.github.io/qr-local/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Decode a QR Code Image Offline" />
+    <meta name="twitter:description" content="Drop or paste a QR or barcode image and decode the payload offline. No upload, no camera required." />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../src/styles.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","url":"https://jinkimshcn.github.io/qr-local/guides/decode-qr-code-image-offline.html","mainEntity":[{"@type":"Question","name":"Do I need a camera?","acceptedAnswer":{"@type":"Answer","text":"No. This tool decodes an existing image file, screenshot, or pasted clipboard image."}},{"@type":"Question","name":"Which codes can it read?","acceptedAnswer":{"@type":"Answer","text":"QR codes plus common barcodes such as CODE128, EAN-13, UPC-A, CODE39, and ITF."}},{"@type":"Question","name":"Is the image uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Decoding uses local canvas pixels only. The file is not sent to a server."}}]}</script>
+  </head>
+  <body class="guide-page">
+    <a class="skip" href="#guide-main">Skip to guide</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand-block">
+          <a class="brand" href="../?lang=en">QRLocal</a>
+          <div class="privacy">100% Local · Static QR Never Expires · Zero Server Uploads</div>
+        </div>
+        <div class="top-actions">
+          <span class="badge">No runtime network calls</span>
+          <a class="lang-btn" href="./decode-qr-code-image-offline-kr.html">한국어</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="guide-main">
+      <article class="landing">
+        <p class="landing-kicker">Decoder guide</p>
+        <h1>Decode a QR Code Image Offline</h1>
+        <p class="landing-lead">Sometimes the code is already a screenshot, a downloaded badge, or a photo. QRLocal reads the image in the browser and shows the text, URL, Wi-Fi, or vCard payload without sending the file anywhere.</p>
+        <p class="landing-actions">
+          <a class="btn btn-primary jump-btn" href="../?tab=scan&lang=en">Open Decoder</a>
+          <a class="btn" href="../?lang=en">QRLocal</a>
+        </p>
+        <section>
+          <h2>Top 3 root causes</h2>
+          <div class="cause-grid">
+            <article class="cause-card">
+              <h3>Online decoders receive the image</h3>
+              <p>A Wi-Fi poster or contact badge can contain secrets. Local decoding keeps the pixels on the device.</p>
+              <p class="cause-index">Cause 1</p>
+            </article>
+<article class="cause-card">
+              <h3>A photo may be large or inverted</h3>
+              <p>The decoder scales the image and tries QR inversion, then common 1D barcode formats if no QR is found.</p>
+              <p class="cause-index">Cause 2</p>
+            </article>
+<article class="cause-card">
+              <h3>The payload type should be readable</h3>
+              <p>A raw WIFI: or BEGIN:VCARD string is easy to misread. The decoder labels SSID, password, name, and URL fields when it can.</p>
+              <p class="cause-index">Cause 3</p>
+            </article>
+          </div>
+        </section>
+        <section>
+          <h2>How to do this locally</h2>
+          <ol class="steps">
+            <li>Open the Decode tab.</li>
+<li>Drop, paste, or choose a QR or barcode image.</li>
+<li>Copy the payload, or open the URL if it is http or https.</li>
+          </ol>
+        </section>
+        <section class="faq">
+          <h2>FAQ</h2>
+          <details>
+            <summary>Do I need a camera?</summary>
+            <p>No. This tool decodes an existing image file, screenshot, or pasted clipboard image.</p>
+          </details>
+<details>
+            <summary>Which codes can it read?</summary>
+            <p>QR codes plus common barcodes such as CODE128, EAN-13, UPC-A, CODE39, and ITF.</p>
+          </details>
+<details>
+            <summary>Is the image uploaded?</summary>
+            <p>No. Decoding uses local canvas pixels only. The file is not sent to a server.</p>
+          </details>
+        </section>
+        <section class="related-guides">
+          <h2>Related guides</h2>
+          <ul>
+            <li><a href="./free-static-qr-code-never-expires.html">Free Static QR Code Generator That Never Expires</a></li>
+<li><a href="./wifi-qr-code-generator-offline.html">Offline Wi-Fi QR Code Generator</a></li>
+<li><a href="./vcard-business-card-qr-local.html">Local vCard Business Card QR Generator</a></li>
+            <li><a href="../?lang=en">Back to QRLocal home</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        QRLocal never uploads payloads, images, or CSV files.
+        · <a href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer">SheetFix Local</a>
+        · <a href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer">DevClean Local</a>
+        · <a href="https://jinkimshcn.github.io/imgclean-local/" target="_blank" rel="noopener noreferrer">ImgClean Local</a>
+        · <a href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer">PDF Local</a>
+        · <a href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a>
+      </div>
+    </footer>
+  </body>
+</html>

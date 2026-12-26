@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>로컬 명함 vCard QR 생성기 · QRLocal</title>
+    <meta name="description" content="이름, 전화, 이메일, 조직, URL을 브라우저에서 명함 QR로 만듭니다. 연락처는 기기에만 남습니다." />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0b0d11" />
+    <link rel="canonical" href="https://jinkimshcn.github.io/qr-local/guides/vcard-business-card-qr-local-kr.html" />
+    <link rel="alternate" hreflang="ko" href="https://jinkimshcn.github.io/qr-local/guides/vcard-business-card-qr-local-kr.html" />
+    <link rel="alternate" hreflang="en" href="https://jinkimshcn.github.io/qr-local/guides/vcard-business-card-qr-local.html" />
+    <link rel="alternate" hreflang="x-default" href="https://jinkimshcn.github.io/qr-local/guides/vcard-business-card-qr-local.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://jinkimshcn.github.io/qr-local/guides/vcard-business-card-qr-local-kr.html" />
+    <meta property="og:title" content="QRLocal" />
+    <meta property="og:description" content="이름, 전화, 이메일, 조직, URL을 브라우저에서 명함 QR로 만듭니다. 연락처는 기기에만 남습니다." />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:image" content="https://jinkimshcn.github.io/qr-local/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="로컬 명함 vCard QR 생성기" />
+    <meta name="twitter:description" content="이름, 전화, 이메일, 조직, URL을 브라우저에서 명함 QR로 만듭니다. 연락처는 기기에만 남습니다." />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../src/styles.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ko","url":"https://jinkimshcn.github.io/qr-local/guides/vcard-business-card-qr-local-kr.html","mainEntity":[{"@type":"Question","name":"연락처 QR은 어떤 형식인가요?","acceptedAnswer":{"@type":"Answer","text":"값이 있으면 FN, N, TEL, EMAIL, ORG, URL 필드를 가진 vCard 3.0 기록을 씁니다."}},{"@type":"Question","name":"휴대폰이 연락처 저장을 제안하나요?","acceptedAnswer":{"@type":"Answer","text":"대부분의 카메라 앱은 BEGIN:VCARD를 인식하고 연락처 추가를 제안합니다."}},{"@type":"Question","name":"연락처가 업로드되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. vCard 텍스트는 로컬에서만 인코딩되며 서버로 전송되지 않습니다."}}]}</script>
+  </head>
+  <body class="guide-page">
+    <a class="skip" href="#guide-main">가이드로 건너뛰기</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand-block">
+          <a class="brand" href="../?lang=ko">QRLocal</a>
+          <div class="privacy">100% 로컬 처리 · 만료 없는 정적 QR · 서버 전송 0건</div>
+        </div>
+        <div class="top-actions">
+          <span class="badge">실행 중 네트워크 요청 없음</span>
+          <a class="lang-btn" href="./vcard-business-card-qr-local.html">English</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="guide-main">
+      <article class="landing">
+        <p class="landing-kicker">명함 QR 가이드</p>
+        <h1>로컬 명함 vCard QR 생성기</h1>
+        <p class="landing-lead">vCard QR은 BEGIN:VCARD 텍스트로 연락처를 저장합니다. 스캔하면 호스팅 프로필 없이 이름, 전화, 메일, 조직, URL을 저장할 수 있습니다.</p>
+        <p class="landing-actions">
+          <a class="btn btn-primary jump-btn" href="../?tab=structured&lang=ko">명함 QR 열기</a>
+          <a class="btn" href="../?lang=ko">QRLocal</a>
+        </p>
+        <section>
+          <h2>자주 생기는 원인</h2>
+          <div class="cause-grid">
+            <article class="cause-card">
+              <h3>호스팅 디지털 명함은 사라질 수 있습니다</h3>
+              <p>프로필 URL은 업체에 의존합니다. vCard 내용은 인쇄된 코드 안에 있어 웹사이트가 없어져도 연락처를 저장할 수 있습니다.</p>
+              <p class="cause-index">원인 1</p>
+            </article>
+<article class="cause-card">
+              <h3>이름의 구두점은 이스케이프해야 합니다</h3>
+              <p>쉼표와 세미콜론은 vCard 구분자입니다. QRLocal이 이스케이프하므로 Kim, Jin 같은 이름도 유지됩니다.</p>
+              <p class="cause-index">원인 2</p>
+            </article>
+<article class="cause-card">
+              <h3>명함 URL은 http와 https만 허용합니다</h3>
+              <p>연락처 URL은 일반 웹 주소여야 합니다. 안전하지 않은 스킴은 코드를 그리기 전에 거부됩니다.</p>
+              <p class="cause-index">원인 3</p>
+            </article>
+          </div>
+        </section>
+        <section>
+          <h2>로컬에서 처리하는 방법</h2>
+          <ol class="steps">
+            <li>구조화 탭을 열고 명함을 고릅니다.</li>
+<li>이름, 전화, 이메일, 조직, URL을 입력합니다.</li>
+<li>PNG 또는 SVG를 저장해 명함, 배지, 슬라이드에 넣습니다.</li>
+          </ol>
+        </section>
+        <section class="faq">
+          <h2>FAQ</h2>
+          <details>
+            <summary>연락처 QR은 어떤 형식인가요?</summary>
+            <p>값이 있으면 FN, N, TEL, EMAIL, ORG, URL 필드를 가진 vCard 3.0 기록을 씁니다.</p>
+          </details>
+<details>
+            <summary>휴대폰이 연락처 저장을 제안하나요?</summary>
+            <p>대부분의 카메라 앱은 BEGIN:VCARD를 인식하고 연락처 추가를 제안합니다.</p>
+          </details>
+<details>
+            <summary>연락처가 업로드되나요?</summary>
+            <p>아니요. vCard 텍스트는 로컬에서만 인코딩되며 서버로 전송되지 않습니다.</p>
+          </details>
+        </section>
+        <section class="related-guides">
+          <h2>관련 가이드</h2>
+          <ul>
+            <li><a href="./free-static-qr-code-never-expires-kr.html">만료 없는 무료 정적 QR 코드 생성기</a></li>
+<li><a href="./wifi-qr-code-generator-offline-kr.html">오프라인 Wi-Fi QR 코드 생성기</a></li>
+<li><a href="./bulk-csv-qr-code-generator-zip-kr.html">CSV 대량 QR ZIP 생성기</a></li>
+            <li><a href="../?lang=ko">QRLocal 홈</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        QRLocal은 내용, 이미지, CSV를 서버로 보내지 않습니다.
+        · <a href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer">SheetFix Local</a>
+        · <a href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer">DevClean Local</a>
+        · <a href="https://jinkimshcn.github.io/imgclean-local/" target="_blank" rel="noopener noreferrer">ImgClean Local</a>
+        · <a href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer">PDF Local</a>
+        · <a href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a>
+      </div>
+    </footer>
+  </body>
+</html>

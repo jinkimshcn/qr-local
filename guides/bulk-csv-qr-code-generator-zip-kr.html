@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>CSV 대량 QR ZIP 생성기 · QRLocal</title>
+    <meta name="description" content="label,content CSV를 브라우저에서 정적 QR PNG ZIP으로 바꿉니다. 최대 200행, 업로드 없음." />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0b0d11" />
+    <link rel="canonical" href="https://jinkimshcn.github.io/qr-local/guides/bulk-csv-qr-code-generator-zip-kr.html" />
+    <link rel="alternate" hreflang="ko" href="https://jinkimshcn.github.io/qr-local/guides/bulk-csv-qr-code-generator-zip-kr.html" />
+    <link rel="alternate" hreflang="en" href="https://jinkimshcn.github.io/qr-local/guides/bulk-csv-qr-code-generator-zip.html" />
+    <link rel="alternate" hreflang="x-default" href="https://jinkimshcn.github.io/qr-local/guides/bulk-csv-qr-code-generator-zip.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://jinkimshcn.github.io/qr-local/guides/bulk-csv-qr-code-generator-zip-kr.html" />
+    <meta property="og:title" content="QRLocal" />
+    <meta property="og:description" content="label,content CSV를 브라우저에서 정적 QR PNG ZIP으로 바꿉니다. 최대 200행, 업로드 없음." />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:image" content="https://jinkimshcn.github.io/qr-local/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CSV 대량 QR ZIP 생성기" />
+    <meta name="twitter:description" content="label,content CSV를 브라우저에서 정적 QR PNG ZIP으로 바꿉니다. 최대 200행, 업로드 없음." />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../src/styles.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ko","url":"https://jinkimshcn.github.io/qr-local/guides/bulk-csv-qr-code-generator-zip-kr.html","mainEntity":[{"@type":"Question","name":"어떤 CSV 열이 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"label,content를 쓰세요. 열이 하나뿐이면 그 값을 QR 내용으로 쓰고 라벨은 자동으로 만듭니다."}},{"@type":"Question","name":"한 번에 몇 행까지 되나요?","acceptedAnswer":{"@type":"Answer","text":"한 번의 로컬 작업에서 최대 200행까지 변환합니다."}},{"@type":"Question","name":"CSV가 컴퓨터를 떠나나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 파싱, QR 그리기, ZIP 생성이 모두 로컬에서 실행됩니다."}}]}</script>
+  </head>
+  <body class="guide-page">
+    <a class="skip" href="#guide-main">가이드로 건너뛰기</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand-block">
+          <a class="brand" href="../?lang=ko">QRLocal</a>
+          <div class="privacy">100% 로컬 처리 · 만료 없는 정적 QR · 서버 전송 0건</div>
+        </div>
+        <div class="top-actions">
+          <span class="badge">실행 중 네트워크 요청 없음</span>
+          <a class="lang-btn" href="./bulk-csv-qr-code-generator-zip.html">English</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="guide-main">
+      <article class="landing">
+        <p class="landing-kicker">대량 QR 가이드</p>
+        <h1>CSV 대량 QR ZIP 생성기</h1>
+        <p class="landing-lead">행사 배지, 자산 태그, 수업 링크는 보통 스프레드시트에서 시작합니다. QRLocal은 label,content 행을 읽고 격자를 미리 본 뒤 PNG와 매니페스트를 로컬 ZIP으로 묶습니다.</p>
+        <p class="landing-actions">
+          <a class="btn btn-primary jump-btn" href="../?tab=bulk&lang=ko">CSV 대량 ZIP 열기</a>
+          <a class="btn" href="../?lang=ko">QRLocal</a>
+        </p>
+        <section>
+          <h2>자주 생기는 원인</h2>
+          <div class="cause-grid">
+            <article class="cause-card">
+              <h3>하나씩 만드는 생성기는 규모가 커지면 어렵습니다</h3>
+              <p>코드 80개를 손으로 만들면 라벨이 어긋나기 쉽습니다. CSV는 라벨과 내용을 같은 행에 둡니다.</p>
+              <p class="cause-index">원인 1</p>
+            </article>
+<article class="cause-card">
+              <h3>클라우드 대량 도구는 목록 전체를 받습니다</h3>
+              <p>게스트 명단이나 자산 대장을 QR 이미지 때문에 올릴 필요는 없습니다. ZIP 묶음은 브라우저에서 처리할 수 있습니다.</p>
+              <p class="cause-index">원인 2</p>
+            </article>
+<article class="cause-card">
+              <h3>따옴표 안 쉼표는 잘못 나누기 쉽습니다</h3>
+              <p>Desk, front 같은 라벨은 한 칸으로 남아야 합니다. 파서는 이스케이프된 따옴표를 포함한 CSV 규칙을 따릅니다.</p>
+              <p class="cause-index">원인 3</p>
+            </article>
+          </div>
+        </section>
+        <section>
+          <h2>로컬에서 처리하는 방법</h2>
+          <ol class="steps">
+            <li>label,content 행의 CSV를 붙여 넣거나 올립니다. 헤더는 없어도 됩니다.</li>
+<li>미리보기 격자를 확인합니다. 유효한 앞 200행만 사용합니다.</li>
+<li>PNG 파일과 manifest.csv가 들어 있는 ZIP을 저장합니다.</li>
+          </ol>
+        </section>
+        <section class="faq">
+          <h2>FAQ</h2>
+          <details>
+            <summary>어떤 CSV 열이 필요한가요?</summary>
+            <p>label,content를 쓰세요. 열이 하나뿐이면 그 값을 QR 내용으로 쓰고 라벨은 자동으로 만듭니다.</p>
+          </details>
+<details>
+            <summary>한 번에 몇 행까지 되나요?</summary>
+            <p>한 번의 로컬 작업에서 최대 200행까지 변환합니다.</p>
+          </details>
+<details>
+            <summary>CSV가 컴퓨터를 떠나나요?</summary>
+            <p>아니요. 파싱, QR 그리기, ZIP 생성이 모두 로컬에서 실행됩니다.</p>
+          </details>
+        </section>
+        <section class="related-guides">
+          <h2>관련 가이드</h2>
+          <ul>
+            <li><a href="./free-static-qr-code-never-expires-kr.html">만료 없는 무료 정적 QR 코드 생성기</a></li>
+<li><a href="./wifi-qr-code-generator-offline-kr.html">오프라인 Wi-Fi QR 코드 생성기</a></li>
+<li><a href="./vcard-business-card-qr-local-kr.html">로컬 명함 vCard QR 생성기</a></li>
+            <li><a href="../?lang=ko">QRLocal 홈</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        QRLocal은 내용, 이미지, CSV를 서버로 보내지 않습니다.
+        · <a href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer">SheetFix Local</a>
+        · <a href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer">DevClean Local</a>
+        · <a href="https://jinkimshcn.github.io/imgclean-local/" target="_blank" rel="noopener noreferrer">ImgClean Local</a>
+        · <a href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer">PDF Local</a>
+        · <a href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a>
+      </div>
+    </footer>
+  </body>
+</html>
