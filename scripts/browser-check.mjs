@@ -16,6 +16,20 @@ const mime = {
   '.json': 'application/json'
 };
 
+const KR_RESULT =
+  'https://jinkim6.gumroad.com/l/2027-kr-free-b2b-deal-tracker-starter?utm_source=qr-local&utm_medium=result_cta&utm_campaign=b2b_starter_free&utm_content=kr';
+const KR_FOOTER =
+  'https://jinkim6.gumroad.com/l/2027-kr-free-b2b-deal-tracker-starter?utm_source=qr-local&utm_medium=footer_cta&utm_campaign=b2b_starter_free&utm_content=kr';
+const EN_RESULT =
+  'https://jinkim6.gumroad.com/l/2027-free-b2b-deal-tracker-starter?utm_source=qr-local&utm_medium=result_cta&utm_campaign=b2b_starter_free&utm_content=en';
+const EN_FOOTER =
+  'https://jinkim6.gumroad.com/l/2027-free-b2b-deal-tracker-starter?utm_source=qr-local&utm_medium=footer_cta&utm_campaign=b2b_starter_free&utm_content=en';
+const KR_RESULT_COPY = '무료 B2B 딜 트래커 스타터 받기 ($0+)';
+const KR_FOOTER_COPY = '무료 B2B 딜 트래커 스타터 ($0+)';
+const EN_RESULT_COPY = 'Get the free B2B deal tracker starter ($0+)';
+const EN_FOOTER_COPY = 'Free B2B deal tracker starter ($0+)';
+const SISTERS = ['SheetFix Local', 'DevClean Local', 'ImgClean Local', 'PDF Local', 'K-Beauty Local'];
+
 function serve() {
   return new Promise((resolveServer) => {
     const server = createServer((req, res) => {
@@ -38,44 +52,171 @@ function serve() {
   });
 }
 
+function isBareStoreHome(href) {
+  try {
+    const url = new URL(href);
+    return url.hostname === 'jinkim6.gumroad.com' && (url.pathname === '/' || url.pathname === '');
+  } catch {
+    return false;
+  }
+}
+
+async function collectHomeState(page) {
+  return page.evaluate(() => {
+    const hrefs = [...document.querySelectorAll('a[href]')].map((node) => node.href);
+    return {
+      hrefs,
+      footer: document.getElementById('cta-store-footer')?.getAttribute('href') || '',
+      footerCopy: document.getElementById('cta-store-footer')?.textContent || '',
+      result: document.getElementById('cta-store-result')?.getAttribute('href') || '',
+      resultCopy: document.getElementById('cta-store-result')?.textContent || '',
+      sisterLabels: [...document.querySelectorAll('#footer-links a')].map((node) => node.textContent || ''),
+      htmlLang: document.documentElement.lang,
+      badge: document.getElementById('privacy-badge')?.textContent || ''
+    };
+  });
+}
+
+function assertStarterState(state, lang) {
+  const footer = lang === 'en' ? EN_FOOTER : KR_FOOTER;
+  const result = lang === 'en' ? EN_RESULT : KR_RESULT;
+  const footerCopy = lang === 'en' ? EN_FOOTER_COPY : KR_FOOTER_COPY;
+  const resultCopy = lang === 'en' ? EN_RESULT_COPY : KR_RESULT_COPY;
+  if (state.footer !== footer) throw new Error(`${lang} footer href: ${state.footer}`);
+  if (state.result !== result) throw new Error(`${lang} result href: ${state.result}`);
+  if (state.footerCopy !== footerCopy) throw new Error(`${lang} footer copy: ${state.footerCopy}`);
+  if (state.resultCopy !== resultCopy) throw new Error(`${lang} result copy: ${state.resultCopy}`);
+  for (const label of SISTERS) {
+    if (!state.sisterLabels.includes(label)) throw new Error(`footer missing ${label}: ${state.sisterLabels.join(', ')}`);
+  }
+  const storeHome = state.hrefs.filter((href) => isBareStoreHome(href));
+  if (storeHome.length) throw new Error(`store-home links: ${storeHome.join(', ')}`);
+  if (state.hrefs.some((href) => /coupang|amazon|affiliate/i.test(href))) {
+    throw new Error('affiliate link found');
+  }
+}
+
+async function measureCls(page) {
+  return page.evaluate(() => window.__cls || 0);
+}
+
 const server = await serve();
 const { port } = server.address();
 const origin = `http://127.0.0.1:${port}`;
 const browser = await chromium.launch();
-const page = await browser.newPage();
 const consoleErrors = [];
 const external = [];
 const cookies = [];
+const clsReport = {};
 
-page.on('console', (msg) => {
-  if (msg.type() === 'error') consoleErrors.push(msg.text());
-});
-page.on('pageerror', (error) => consoleErrors.push(String(error)));
-page.on('request', (request) => {
-  const url = request.url();
-  if (!url.startsWith(origin) && !url.startsWith('blob:') && !url.startsWith('data:')) {
-    external.push(url);
+async function openPage(viewport) {
+  const context = await browser.newContext({ viewport, locale: 'en-US' });
+  const page = await context.newPage();
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text());
+  });
+  page.on('pageerror', (error) => consoleErrors.push(String(error)));
+  page.on('request', (request) => {
+    const url = request.url();
+    if (!url.startsWith(origin) && !url.startsWith('blob:') && !url.startsWith('data:')) {
+      external.push(url);
+    }
+  });
+  await page.addInitScript(() => {
+    window.__longTasks = [];
+    window.__cls = 0;
+    try {
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) window.__longTasks.push(Math.round(entry.duration));
+      }).observe({ type: 'longtask', buffered: true });
+    } catch {
+      // Long Task API is Chromium-only; skip if unavailable.
+    }
+    try {
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if (!entry.hadRecentInput) window.__cls += entry.value;
+        }
+      }).observe({ type: 'layout-shift', buffered: true });
+    } catch {
+      // Layout Instability API may be unavailable.
+    }
+  });
+  return { context, page };
+}
+
+async function verifyHome({ viewport, path, lang, label }) {
+  const { context, page } = await openPage(viewport);
+  const response = await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
+  if (!response || response.status() !== 200) throw new Error(`${label} HTTP ${response?.status()}`);
+  await page.waitForSelector('#qr-canvas');
+  await page.waitForFunction(() => Boolean(document.getElementById('qr-payload')?.textContent));
+  await page.waitForTimeout(400);
+
+  const html = await page.content();
+  for (const slug of ['sheetfix-local', 'devclean-local', 'imgclean-local', 'pdf-local', 'kbeauty-local']) {
+    if (!html.includes(slug)) throw new Error(`${label} missing sister ${slug} in rendered HTML`);
   }
-});
-await page.addInitScript(() => {
-  window.__longTasks = [];
-  try {
-    new PerformanceObserver((list) => {
-      for (const entry of list.getEntries()) window.__longTasks.push(Math.round(entry.duration));
-    }).observe({ type: 'longtask', buffered: true });
-  } catch {
-    // Long Task API is Chromium-only; skip if unavailable.
+  if (!html.includes('cta-store-footer') || !html.includes('cta-store-result')) {
+    throw new Error(`${label} missing Gumroad CTA in rendered HTML`);
   }
+
+  const state = await collectHomeState(page);
+  assertStarterState(state, lang);
+  if (lang === 'ko' && !state.badge.includes('100% 로컬')) throw new Error(`${label} Korean badge missing`);
+  if (lang === 'en' && !state.badge.includes('100% Local')) throw new Error(`${label} English badge missing`);
+
+  const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
+  if (!csp?.includes("connect-src 'none'")) throw new Error(`CSP missing connect-src none: ${csp}`);
+
+  const longTasks = await page.evaluate(() => window.__longTasks || []);
+  if (longTasks.some((duration) => duration > 50)) {
+    throw new Error(`${label} long tasks on load: ${longTasks.join(', ')}`);
+  }
+  const cls = await measureCls(page);
+  clsReport[label] = Number(cls.toFixed(4));
+  if (cls >= 0.05) throw new Error(`${label} CLS ${cls}`);
+
+  if (viewport.width === 390) {
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+    if (overflow) throw new Error(`${label} mobile horizontal overflow`);
+  }
+
+  cookies.push(...(await context.cookies()));
+  await context.close();
+}
+
+await verifyHome({
+  viewport: { width: 1280, height: 800 },
+  path: '/qr-local/',
+  lang: 'ko',
+  label: 'desktop-kr-default'
+});
+await verifyHome({
+  viewport: { width: 1280, height: 800 },
+  path: '/qr-local/?lang=en',
+  lang: 'en',
+  label: 'desktop-en'
+});
+await verifyHome({
+  viewport: { width: 390, height: 844 },
+  path: '/qr-local/',
+  lang: 'ko',
+  label: 'mobile-kr-default'
+});
+await verifyHome({
+  viewport: { width: 390, height: 844 },
+  path: '/qr-local/?lang=en',
+  lang: 'en',
+  label: 'mobile-en'
 });
 
-await page.goto(`${origin}/qr-local/?lang=en&tab=qr`, { waitUntil: 'networkidle' });
+const { context, page } = await openPage({ width: 1280, height: 800 });
+const homeResponse = await page.goto(`${origin}/qr-local/?lang=en&tab=qr`, { waitUntil: 'networkidle' });
+if (!homeResponse || homeResponse.status() !== 200) throw new Error(`home HTTP ${homeResponse?.status()}`);
 await page.waitForSelector('#qr-canvas');
 await page.waitForFunction(() => Boolean(document.getElementById('qr-payload')?.textContent));
-const badge = await page.locator('#privacy-badge').textContent();
-if (!badge?.includes('100% Local')) throw new Error('privacy badge missing');
 
-const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
-if (!csp?.includes("connect-src 'none'")) throw new Error(`CSP missing connect-src none: ${csp}`);
 const referrer = await page.locator('meta[name="referrer"]').getAttribute('content');
 if (referrer !== 'strict-origin-when-cross-origin') throw new Error(`referrer policy: ${referrer}`);
 const robots = await page.locator('meta[name="robots"]').getAttribute('content');
@@ -90,19 +231,15 @@ if ((await page.locator('nav').count()) < 1) throw new Error('nav landmark missi
 if ((await page.locator('[aria-live="polite"]').count()) < 1) throw new Error('aria-live polite missing');
 if ((await page.locator('[role="alert"]').count()) < 1) throw new Error('role=alert missing');
 
-const sisterLabels = await page.locator('#footer-links a').allTextContents();
-for (const label of ['SheetFix Local', 'DevClean Local', 'ImgClean Local', 'PDF Local', 'K-Beauty Local', 'Gumroad Store']) {
-  if (!sisterLabels.includes(label)) throw new Error(`footer missing ${label}: ${sisterLabels.join(', ')}`);
-}
-const storeHref = await page.locator('#footer-links a', { hasText: 'Gumroad Store' }).getAttribute('href');
-if (!storeHref?.includes('utm_source=qr-local') || !storeHref.includes('utm_medium=footer_cta') || !storeHref.includes('utm_campaign=store_home')) {
-  throw new Error(`store UTM missing: ${storeHref}`);
-}
+assertStarterState(await collectHomeState(page), 'en');
 
-const longTasks = await page.evaluate(() => window.__longTasks || []);
-if (longTasks.some((duration) => duration > 50)) {
-  throw new Error(`long tasks on load: ${longTasks.join(', ')}`);
-}
+await page.click('#lang-ko');
+await page.waitForTimeout(150);
+assertStarterState(await collectHomeState(page), 'ko');
+await page.click('#lang-en');
+await page.waitForTimeout(150);
+assertStarterState(await collectHomeState(page), 'en');
+
 await page.fill('#qr-text', 'https://example.com/qrlocal-roundtrip');
 await page.waitForTimeout(250);
 const qrPng = await page.locator('#qr-canvas').evaluate((canvas) => canvas.toDataURL('image/png'));
@@ -128,7 +265,16 @@ const resultStore = await page.locator('#cta-store-result').getAttribute('href')
 if (!sheetfixCta?.includes('sheetfix-local') || !devcleanCta?.includes('devclean-local')) {
   throw new Error(`bulk sister CTA missing: ${sheetfixCta} ${devcleanCta}`);
 }
-if (!resultStore?.includes('utm_medium=result_cta')) throw new Error(`result store UTM missing: ${resultStore}`);
+if (resultStore !== EN_RESULT) throw new Error(`result store URL: ${resultStore}`);
+
+await page.click('#lang-ko');
+await page.waitForTimeout(150);
+if ((await page.locator('#cta-store-result').getAttribute('href')) !== KR_RESULT) {
+  throw new Error('KR toggle did not switch result CTA href');
+}
+if ((await page.locator('#cta-store-result').textContent()) !== KR_RESULT_COPY) {
+  throw new Error('KR toggle did not switch result CTA copy');
+}
 
 await page.click('#tab-scan');
 const decoded = await page.evaluate(async (dataUrl) => {
@@ -150,16 +296,8 @@ if (!decoded.includes('https://example.com/qrlocal-roundtrip')) {
   throw new Error(`decode roundtrip failed: ${decoded}`);
 }
 
-await page.click('#lang-ko');
-const krBadge = await page.locator('#privacy-badge').textContent();
-if (!krBadge?.includes('100% 로컬')) throw new Error('Korean badge missing');
-
-cookies.push(...(await page.context().cookies()));
-
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(`${origin}/qr-local/?lang=en&tab=qr`, { waitUntil: 'networkidle' });
-const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
-if (overflow) throw new Error('mobile horizontal overflow');
 const undersized = await page.evaluate(() => {
   const nodes = [...document.querySelectorAll('button, .btn, .tab, .file-btn, .kind-btn, .footer a')];
   return nodes
@@ -182,12 +320,16 @@ const guideSkip = await page.locator('#guide-main').getAttribute('tabindex');
 if (guideSkip !== '-1') throw new Error('guide skip target missing tabindex=-1');
 const guideSisters = await page.locator('footer a').allTextContents();
 if (!guideSisters.includes('K-Beauty Local')) throw new Error('guide footer missing K-Beauty Local');
+const guideStore = await page.locator('footer a[href*="gumroad.com"]').getAttribute('href');
+if (guideStore !== EN_FOOTER) throw new Error(`guide store URL: ${guideStore}`);
 
 await page.goto(`${origin}/qr-local/sitemap.xml`, { waitUntil: 'networkidle' });
 const sitemap = await page.content();
 const locCount = (sitemap.match(/<loc>/g) || []).length;
 if (locCount !== 13) throw new Error(`sitemap urls: ${locCount}`);
 
+cookies.push(...(await context.cookies()));
+await context.close();
 await browser.close();
 server.close();
 
@@ -203,4 +345,6 @@ if (cookies.length) {
   console.error(cookies);
   throw new Error(`cookies: ${cookies.length}`);
 }
-console.log('browser check passed: 0 console errors, 0 external requests, 0 cookies');
+console.log(
+  `browser check passed: 0 console errors, 0 external requests, 0 cookies, CLS ${JSON.stringify(clsReport)}`
+);

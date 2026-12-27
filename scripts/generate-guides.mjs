@@ -145,7 +145,7 @@ function renderGuide(guide) {
           (item) =>
             `<a href="${sisterHref(item.href, guide.lang, 'footer')}" target="_blank" rel="noopener noreferrer">${item.label}</a>`
         ).join('\n        ')}
-        <a href="${storeFooterHref(guide.lang)}" target="_blank" rel="noopener noreferrer">${guide.lang === 'ko' ? 'Gumroad 스토어' : 'Gumroad Store'}</a>
+        <a href="${storeFooterHref(guide.lang)}" target="_blank" rel="noopener noreferrer">${guide.lang === 'ko' ? '무료 B2B 딜 트래커 스타터 ($0+)' : 'Free B2B deal tracker starter ($0+)'}</a>
         </nav>
       </div>
     </footer>

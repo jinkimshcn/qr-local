@@ -15,7 +15,7 @@ Live site: [https://jinkimshcn.github.io/qr-local/](https://jinkimshcn.github.io
 - Bulk CSV → QR ZIP (`?tab=bulk`)
 - Offline QR & barcode decoder (`?tab=scan`)
 
-Language is stored in `localStorage` and synced with `?lang=en|ko`.
+Korean is the default language. Language is stored in `localStorage` and synced with `?lang=en|ko`.
 
 ## Develop
 

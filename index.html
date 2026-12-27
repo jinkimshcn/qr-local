@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -18,8 +18,8 @@
     <meta property="og:url" content="https://jinkimshcn.github.io/qr-local/" />
     <meta property="og:title" content="QRLocal" />
     <meta property="og:description" content="100% browser-local QR, barcode, and bulk CSV-to-QR studio. Static codes never expire. Zero server uploads." />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="ko_KR" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:image" content="https://jinkimshcn.github.io/qr-local/og.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
@@ -66,20 +66,20 @@
     </script>
   </head>
   <body>
-    <a class="skip" href="#tool" data-i18n="skip">Skip to tool</a>
+    <a class="skip" href="#tool" data-i18n="skip">도구로 건너뛰기</a>
     <div id="live-polite" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
     <div id="live-alert" class="visually-hidden" role="alert"></div>
     <header class="topbar">
       <div class="wrap topbar-inner">
         <div class="brand-block">
           <a class="brand" href="./" data-i18n="brand">QRLocal</a>
-          <div class="privacy" id="privacy-badge" data-i18n="privacyBadge">100% Local · Static QR Never Expires · Zero Server Uploads</div>
+          <div class="privacy" id="privacy-badge" data-i18n="privacyBadge">100% 로컬 처리 · 만료 없는 정적 QR · 서버 전송 0건</div>
         </div>
         <div class="top-actions">
-          <span class="badge" data-i18n="noNetwork">No runtime network calls</span>
+          <span class="badge" data-i18n="noNetwork">실행 중 네트워크 요청 없음</span>
           <div class="lang-switch" role="group" aria-label="Language">
-            <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
-            <button type="button" id="lang-ko" data-lang="ko" aria-pressed="false">KR</button>
+            <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+            <button type="button" id="lang-ko" data-lang="ko" aria-pressed="true">KR</button>
           </div>
         </div>
       </div>
@@ -88,31 +88,31 @@
     <main class="wrap">
       <section class="hero">
         <h1 data-i18n="brand">QRLocal</h1>
-        <p data-i18n="tagline">Static QR codes, barcodes, and bulk CSV packs generated entirely in this browser.</p>
+        <p data-i18n="tagline">정적 QR, 바코드, CSV 대량 QR을 이 브라우저 안에서만 만듭니다.</p>
       </section>
 
       <div id="tool" tabindex="-1">
-        <nav aria-label="Tools" data-i18n-aria="toolsNav">
-          <div class="tabs" role="tablist" aria-label="Tools" data-i18n-aria="toolsNav">
-            <button class="tab" role="tab" id="tab-qr" data-tab="qr" aria-controls="panel-qr" aria-selected="true" data-i18n="tabQr">URL & Text QR</button>
-            <button class="tab" role="tab" id="tab-structured" data-tab="structured" aria-controls="panel-structured" aria-selected="false" data-i18n="tabStructured">Wi-Fi · vCard · Email</button>
-            <button class="tab" role="tab" id="tab-barcode" data-tab="barcode" aria-controls="panel-barcode" aria-selected="false" data-i18n="tabBarcode">Barcode</button>
-            <button class="tab" role="tab" id="tab-bulk" data-tab="bulk" aria-controls="panel-bulk" aria-selected="false" data-i18n="tabBulk">Bulk CSV → ZIP</button>
-            <button class="tab" role="tab" id="tab-scan" data-tab="scan" aria-controls="panel-scan" aria-selected="false" data-i18n="tabScan">Decode</button>
+        <nav aria-label="도구" data-i18n-aria="toolsNav">
+          <div class="tabs" role="tablist" aria-label="도구" data-i18n-aria="toolsNav">
+            <button class="tab" role="tab" id="tab-qr" data-tab="qr" aria-controls="panel-qr" aria-selected="true" data-i18n="tabQr">URL·텍스트 QR</button>
+            <button class="tab" role="tab" id="tab-structured" data-tab="structured" aria-controls="panel-structured" aria-selected="false" data-i18n="tabStructured">Wi-Fi · 명함 · 메일</button>
+            <button class="tab" role="tab" id="tab-barcode" data-tab="barcode" aria-controls="panel-barcode" aria-selected="false" data-i18n="tabBarcode">바코드</button>
+            <button class="tab" role="tab" id="tab-bulk" data-tab="bulk" aria-controls="panel-bulk" aria-selected="false" data-i18n="tabBulk">CSV 대량 ZIP</button>
+            <button class="tab" role="tab" id="tab-scan" data-tab="scan" aria-controls="panel-scan" aria-selected="false" data-i18n="tabScan">이미지 판독</button>
           </div>
         </nav>
 
         <section class="panel active" id="panel-qr" data-panel="qr" role="tabpanel" aria-labelledby="tab-qr">
-          <p class="lead" data-i18n="qrLead"></p>
+          <p class="lead" data-i18n="qrLead">URL이나 텍스트를 정적 QR로 만듭니다. 내용이 이미지 안에 들어 있어 만료되지 않습니다.</p>
           <div class="layout">
             <div class="stack">
               <div class="field">
-                <label for="qr-text" data-i18n="content">Content</label>
+                <label for="qr-text" data-i18n="content">내용</label>
                 <textarea id="qr-text" data-i18n-placeholder="contentPh">https://example.com</textarea>
               </div>
               <div class="grid-3">
                 <div class="field">
-                  <label for="qr-ecc" data-i18n="ecc">Error correction</label>
+                  <label for="qr-ecc" data-i18n="ecc">오류 복원</label>
                   <select id="qr-ecc">
                     <option value="L">L · 7%</option>
                     <option value="M" selected>M · 15%</option>
@@ -121,116 +121,116 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label for="qr-fg" data-i18n="fg">Foreground</label>
+                  <label for="qr-fg" data-i18n="fg">전경색</label>
                   <input id="qr-fg" type="color" value="#111111" />
                 </div>
                 <div class="field">
-                  <label for="qr-bg" data-i18n="bg">Background</label>
+                  <label for="qr-bg" data-i18n="bg">배경색</label>
                   <input id="qr-bg" type="color" value="#ffffff" />
                 </div>
               </div>
               <div class="grid-2">
                 <div class="field">
-                  <label for="qr-margin" data-i18n="margin">Quiet zone</label>
+                  <label for="qr-margin" data-i18n="margin">여백</label>
                   <input id="qr-margin" type="number" min="0" max="16" value="4" />
                 </div>
                 <div class="field">
-                  <label for="qr-badge" data-i18n="badge">Center badge</label>
+                  <label for="qr-badge" data-i18n="badge">가운데 배지</label>
                   <input id="qr-badge" type="text" maxlength="18" data-i18n-placeholder="badgePh" />
                 </div>
               </div>
               <div class="toolbar">
-                <button class="btn btn-primary" id="qr-png" type="button" data-i18n="downloadPng">Download PNG 1024</button>
-                <button class="btn" id="qr-svg" type="button" data-i18n="downloadSvg">Download SVG</button>
+                <button class="btn btn-primary" id="qr-png" type="button" data-i18n="downloadPng">PNG 1024 저장</button>
+                <button class="btn" id="qr-svg" type="button" data-i18n="downloadSvg">SVG 저장</button>
               </div>
               <p class="status" id="qr-status"></p>
             </div>
             <aside class="preview-card">
-              <strong data-i18n="preview">Preview</strong>
+              <strong data-i18n="preview">미리보기</strong>
               <div class="preview-frame"><div class="qr-box"><canvas id="qr-canvas" width="512" height="512"></canvas></div></div>
-              <span class="meta" data-i18n="payload">Encoded payload</span>
+              <span class="meta" data-i18n="payload">인코딩된 내용</span>
               <pre class="payload" id="qr-payload"></pre>
             </aside>
           </div>
         </section>
 
         <section class="panel" id="panel-structured" data-panel="structured" role="tabpanel" aria-labelledby="tab-structured">
-          <p class="lead" data-i18n="structuredLead"></p>
+          <p class="lead" data-i18n="structuredLead">Wi-Fi, 연락처, 문자, 메일, 일정 QR 문자열을 로컬에서 만듭니다.</p>
           <div class="row" id="kind-row">
             <button class="kind-btn" type="button" data-kind="wifi" aria-pressed="true" data-i18n="kindWifi">Wi-Fi</button>
-            <button class="kind-btn" type="button" data-kind="vcard" aria-pressed="false" data-i18n="kindVcard">vCard</button>
-            <button class="kind-btn" type="button" data-kind="sms" aria-pressed="false" data-i18n="kindSms">SMS</button>
-            <button class="kind-btn" type="button" data-kind="email" aria-pressed="false" data-i18n="kindEmail">Email</button>
-            <button class="kind-btn" type="button" data-kind="calendar" aria-pressed="false" data-i18n="kindCalendar">Calendar</button>
+            <button class="kind-btn" type="button" data-kind="vcard" aria-pressed="false" data-i18n="kindVcard">명함</button>
+            <button class="kind-btn" type="button" data-kind="sms" aria-pressed="false" data-i18n="kindSms">문자</button>
+            <button class="kind-btn" type="button" data-kind="email" aria-pressed="false" data-i18n="kindEmail">메일</button>
+            <button class="kind-btn" type="button" data-kind="calendar" aria-pressed="false" data-i18n="kindCalendar">일정</button>
           </div>
           <div class="layout layout-spaced">
             <div class="stack">
               <div class="stack" data-kind-form="wifi">
-                <div class="field"><label for="wifi-ssid" data-i18n="ssid">SSID</label><input id="wifi-ssid" type="text" value="QRLocal-Guest" /></div>
+                <div class="field"><label for="wifi-ssid" data-i18n="ssid">네트워크 이름(SSID)</label><input id="wifi-ssid" type="text" value="QRLocal-Guest" /></div>
                 <div class="grid-2">
                   <div class="field">
-                    <label for="wifi-auth" data-i18n="auth">Security</label>
+                    <label for="wifi-auth" data-i18n="auth">보안</label>
                     <select id="wifi-auth">
                       <option value="WPA" data-i18n="authWpa">WPA / WPA2</option>
                       <option value="WEP" data-i18n="authWep">WEP</option>
-                      <option value="nopass" data-i18n="authOpen">Open (no password)</option>
+                      <option value="nopass" data-i18n="authOpen">개방(비밀번호 없음)</option>
                     </select>
                   </div>
-                  <div class="field"><label for="wifi-password" data-i18n="password">Password</label><input id="wifi-password" type="text" value="localonly1" /></div>
+                  <div class="field"><label for="wifi-password" data-i18n="password">비밀번호</label><input id="wifi-password" type="text" value="localonly1" /></div>
                 </div>
-                <label class="check"><input id="wifi-hidden" type="checkbox" /><span data-i18n="hidden">Hidden network</span></label>
+                <label class="check"><input id="wifi-hidden" type="checkbox" /><span data-i18n="hidden">숨김 네트워크</span></label>
               </div>
               <div class="stack" data-kind-form="vcard" hidden>
-                <div class="field"><label for="vcard-name" data-i18n="name">Full name</label><input id="vcard-name" type="text" value="Jin Kim" /></div>
+                <div class="field"><label for="vcard-name" data-i18n="name">이름</label><input id="vcard-name" type="text" value="Jin Kim" /></div>
                 <div class="grid-2">
-                  <div class="field"><label for="vcard-phone" data-i18n="phone">Phone</label><input id="vcard-phone" type="tel" value="+82 10-1234-5678" /></div>
-                  <div class="field"><label for="vcard-email" data-i18n="email">Email</label><input id="vcard-email" type="email" value="hello@example.com" /></div>
+                  <div class="field"><label for="vcard-phone" data-i18n="phone">전화</label><input id="vcard-phone" type="tel" value="+82 10-1234-5678" /></div>
+                  <div class="field"><label for="vcard-email" data-i18n="email">이메일</label><input id="vcard-email" type="email" value="hello@example.com" /></div>
                 </div>
                 <div class="grid-2">
-                  <div class="field"><label for="vcard-org" data-i18n="org">Organization</label><input id="vcard-org" type="text" value="QRLocal" /></div>
+                  <div class="field"><label for="vcard-org" data-i18n="org">회사·조직</label><input id="vcard-org" type="text" value="QRLocal" /></div>
                   <div class="field"><label for="vcard-url" data-i18n="url">URL</label><input id="vcard-url" type="url" value="https://example.com" /></div>
                 </div>
               </div>
               <div class="stack" data-kind-form="sms" hidden>
-                <div class="field"><label for="sms-phone" data-i18n="phone">Phone</label><input id="sms-phone" type="tel" value="+15551212" /></div>
-                <div class="field"><label for="sms-message" data-i18n="smsMessage">Message</label><textarea id="sms-message">Hello from QRLocal</textarea></div>
+                <div class="field"><label for="sms-phone" data-i18n="phone">전화</label><input id="sms-phone" type="tel" value="+15551212" /></div>
+                <div class="field"><label for="sms-message" data-i18n="smsMessage">메시지</label><textarea id="sms-message">Hello from QRLocal</textarea></div>
               </div>
               <div class="stack" data-kind-form="email" hidden>
-                <div class="field"><label for="email-to" data-i18n="email">Email</label><input id="email-to" type="email" value="desk@example.com" /></div>
-                <div class="field"><label for="email-subject" data-i18n="subject">Subject</label><input id="email-subject" type="text" value="Hello" /></div>
-                <div class="field"><label for="email-body" data-i18n="body">Body</label><textarea id="email-body">Sent from a local QR.</textarea></div>
+                <div class="field"><label for="email-to" data-i18n="email">이메일</label><input id="email-to" type="email" value="desk@example.com" /></div>
+                <div class="field"><label for="email-subject" data-i18n="subject">제목</label><input id="email-subject" type="text" value="Hello" /></div>
+                <div class="field"><label for="email-body" data-i18n="body">본문</label><textarea id="email-body">Sent from a local QR.</textarea></div>
               </div>
               <div class="stack" data-kind-form="calendar" hidden>
-                <div class="field"><label for="cal-title" data-i18n="eventTitle">Event title</label><input id="cal-title" type="text" value="QRLocal briefing" /></div>
+                <div class="field"><label for="cal-title" data-i18n="eventTitle">일정 제목</label><input id="cal-title" type="text" value="QRLocal briefing" /></div>
                 <div class="grid-2">
-                  <div class="field"><label for="cal-start" data-i18n="start">Start</label><input id="cal-start" type="datetime-local" /></div>
-                  <div class="field"><label for="cal-end" data-i18n="end">End</label><input id="cal-end" type="datetime-local" /></div>
+                  <div class="field"><label for="cal-start" data-i18n="start">시작</label><input id="cal-start" type="datetime-local" /></div>
+                  <div class="field"><label for="cal-end" data-i18n="end">종료</label><input id="cal-end" type="datetime-local" /></div>
                 </div>
-                <div class="field"><label for="cal-location" data-i18n="location">Location</label><input id="cal-location" type="text" value="Room 2" /></div>
-                <div class="field"><label for="cal-description" data-i18n="description">Description</label><textarea id="cal-description">Local calendar QR</textarea></div>
+                <div class="field"><label for="cal-location" data-i18n="location">장소</label><input id="cal-location" type="text" value="Room 2" /></div>
+                <div class="field"><label for="cal-description" data-i18n="description">설명</label><textarea id="cal-description">Local calendar QR</textarea></div>
               </div>
               <div class="toolbar">
-                <button class="btn btn-primary" id="structured-png" type="button" data-i18n="downloadPng">Download PNG 1024</button>
-                <button class="btn" id="structured-svg" type="button" data-i18n="downloadSvg">Download SVG</button>
+                <button class="btn btn-primary" id="structured-png" type="button" data-i18n="downloadPng">PNG 1024 저장</button>
+                <button class="btn" id="structured-svg" type="button" data-i18n="downloadSvg">SVG 저장</button>
               </div>
               <p class="status" id="structured-status"></p>
             </div>
             <aside class="preview-card">
-              <strong data-i18n="preview">Preview</strong>
+              <strong data-i18n="preview">미리보기</strong>
               <div class="preview-frame"><div class="qr-box"><canvas id="structured-canvas" width="512" height="512"></canvas></div></div>
-              <span class="meta" data-i18n="payload">Encoded payload</span>
+              <span class="meta" data-i18n="payload">인코딩된 내용</span>
               <pre class="payload" id="structured-payload"></pre>
             </aside>
           </div>
         </section>
 
         <section class="panel" id="panel-barcode" data-panel="barcode" role="tabpanel" aria-labelledby="tab-barcode">
-          <p class="lead" data-i18n="barcodeLead"></p>
+          <p class="lead" data-i18n="barcodeLead">CODE128, EAN-13, UPC-A, CODE39, ITF-14를 만들고 체크섬을 바로 검사합니다.</p>
           <div class="layout">
             <div class="stack">
               <div class="grid-2">
                 <div class="field">
-                  <label for="barcode-format" data-i18n="format">Format</label>
+                  <label for="barcode-format" data-i18n="format">형식</label>
                   <select id="barcode-format">
                     <option value="CODE128">CODE128</option>
                     <option value="EAN13">EAN-13</option>
@@ -240,75 +240,75 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label for="barcode-value" data-i18n="barcodeValue">Value</label>
+                  <label for="barcode-value" data-i18n="barcodeValue">값</label>
                   <input id="barcode-value" type="text" value="QRLocal-128" />
                 </div>
               </div>
               <div class="grid-3">
-                <div class="field"><label for="barcode-width" data-i18n="barWidth">Bar width</label><input id="barcode-width" type="number" min="1" max="6" value="2" /></div>
-                <div class="field"><label for="barcode-height" data-i18n="barHeight">Bar height</label><input id="barcode-height" type="number" min="40" max="240" value="100" /></div>
+                <div class="field"><label for="barcode-width" data-i18n="barWidth">막대 너비</label><input id="barcode-width" type="number" min="1" max="6" value="2" /></div>
+                <div class="field"><label for="barcode-height" data-i18n="barHeight">막대 높이</label><input id="barcode-height" type="number" min="40" max="240" value="100" /></div>
                 <div class="field">
-                  <label for="barcode-fg" data-i18n="fg">Foreground</label>
+                  <label for="barcode-fg" data-i18n="fg">전경색</label>
                   <input id="barcode-fg" type="color" value="#111111" />
                 </div>
               </div>
-              <label class="check"><input id="barcode-text" type="checkbox" checked /><span data-i18n="showText">Show human-readable text</span></label>
+              <label class="check"><input id="barcode-text" type="checkbox" checked /><span data-i18n="showText">숫자·문자 표시</span></label>
               <div class="toolbar">
-                <button class="btn btn-primary" id="barcode-png" type="button" data-i18n="downloadPng">Download PNG 1024</button>
-                <button class="btn" id="barcode-svg" type="button" data-i18n="downloadSvg">Download SVG</button>
+                <button class="btn btn-primary" id="barcode-png" type="button" data-i18n="downloadPng">PNG 1024 저장</button>
+                <button class="btn" id="barcode-svg" type="button" data-i18n="downloadSvg">SVG 저장</button>
               </div>
               <p class="status" id="barcode-status"></p>
             </div>
             <aside class="preview-card">
-              <strong data-i18n="preview">Preview</strong>
+              <strong data-i18n="preview">미리보기</strong>
               <div class="preview-frame"><canvas id="barcode-canvas"></canvas></div>
             </aside>
           </div>
         </section>
 
         <section class="panel" id="panel-bulk" data-panel="bulk" role="tabpanel" aria-labelledby="tab-bulk">
-          <p class="lead" data-i18n="bulkLead"></p>
+          <p class="lead" data-i18n="bulkLead">label,content 형식의 CSV를 붙여 넣거나 올리면 최대 200개를 이 기기에서 ZIP으로 저장합니다.</p>
           <div class="stack">
             <div class="field">
-              <label for="bulk-csv" data-i18n="csvPaste">CSV rows</label>
+              <label for="bulk-csv" data-i18n="csvPaste">CSV 행</label>
               <textarea id="bulk-csv" data-i18n-placeholder="csvPh"></textarea>
             </div>
             <div class="toolbar">
-              <label class="file-btn"><span data-i18n="uploadCsv">Upload CSV</span><input id="bulk-file" type="file" accept=".csv,text/csv,text/plain" hidden /></label>
-              <button class="btn" id="bulk-sample" type="button" data-i18n="loadSample">Load sample</button>
-              <button class="btn btn-primary" id="bulk-zip" type="button" data-i18n="buildZip">Download ZIP</button>
+              <label class="file-btn"><span data-i18n="uploadCsv">CSV 올리기</span><input id="bulk-file" type="file" accept=".csv,text/csv,text/plain" hidden /></label>
+              <button class="btn" id="bulk-sample" type="button" data-i18n="loadSample">샘플 넣기</button>
+              <button class="btn btn-primary" id="bulk-zip" type="button" data-i18n="buildZip">ZIP 저장</button>
             </div>
             <p class="status" id="bulk-status"></p>
-            <strong data-i18n="previewGrid">Preview grid</strong>
+            <strong data-i18n="previewGrid">미리보기 격자</strong>
             <div class="bulk-grid" id="bulk-grid"></div>
             <aside class="next-step" id="bulk-next" hidden>
-              <p data-i18n="nextStepBulk">CSV ready. Clean encoding in SheetFix Local or convert CSV and JSON in DevClean Local — still fully local.</p>
+              <p data-i18n="nextStepBulk">CSV가 준비되었습니다. SheetFix Local에서 인코딩을 정리하거나 DevClean Local에서 CSV·JSON을 변환하세요. 모두 이 기기에서 처리됩니다. 이 QR로 모은 B2B 리드는 무료 딜 트래커 스타터로 이어서 관리하세요.</p>
               <div class="toolbar">
-                <a class="btn" id="cta-sheetfix" target="_blank" rel="noopener noreferrer" data-i18n="nextSheetfix">Clean CSV in SheetFix Local</a>
-                <a class="btn" id="cta-devclean" target="_blank" rel="noopener noreferrer" data-i18n="nextDevclean">Convert CSV in DevClean Local</a>
-                <a class="btn" id="cta-store-result" target="_blank" rel="noopener noreferrer" data-i18n="nextStore">Browse the Gumroad store</a>
+                <a class="btn" id="cta-sheetfix" href="https://jinkimshcn.github.io/sheetfix-local/?utm_source=qr-local&amp;utm_medium=sister_cta&amp;utm_campaign=bulk_csv&amp;utm_content=kr" target="_blank" rel="noopener noreferrer" data-i18n="nextSheetfix">SheetFix Local에서 CSV 정리</a>
+                <a class="btn" id="cta-devclean" href="https://jinkimshcn.github.io/devclean-local/?utm_source=qr-local&amp;utm_medium=sister_cta&amp;utm_campaign=bulk_csv&amp;utm_content=kr" target="_blank" rel="noopener noreferrer" data-i18n="nextDevclean">DevClean Local에서 CSV 변환</a>
+                <a class="btn" id="cta-store-result" href="https://jinkim6.gumroad.com/l/2027-kr-free-b2b-deal-tracker-starter?utm_source=qr-local&amp;utm_medium=result_cta&amp;utm_campaign=b2b_starter_free&amp;utm_content=kr" target="_blank" rel="noopener noreferrer" data-i18n="nextStore">무료 B2B 딜 트래커 스타터 받기 ($0+)</a>
               </div>
             </aside>
           </div>
         </section>
 
         <section class="panel" id="panel-scan" data-panel="scan" role="tabpanel" aria-labelledby="tab-scan">
-          <p class="lead" data-i18n="scanLead"></p>
+          <p class="lead" data-i18n="scanLead">QR·바코드 이미지를 놓거나 붙여 넣으면 업로드 없이 내용을 읽습니다.</p>
           <div class="layout">
             <div class="stack">
               <div class="dropzone" id="scan-drop">
-                <strong data-i18n="dropScan">Drop an image here, paste from the clipboard, or choose a file</strong>
-                <label class="file-btn"><span data-i18n="chooseImage">Choose image</span><input id="scan-file" type="file" accept="image/*" hidden /></label>
+                <strong data-i18n="dropScan">이미지를 놓거나 클립보드에서 붙여 넣거나 파일을 고르세요</strong>
+                <label class="file-btn"><span data-i18n="chooseImage">이미지 선택</span><input id="scan-file" type="file" accept="image/*" hidden /></label>
               </div>
               <p class="status" id="scan-status"></p>
             </div>
             <aside class="preview-card">
-              <strong data-i18n="decoded">Decoded payload</strong>
+              <strong data-i18n="decoded">판독 결과</strong>
               <div class="preview-frame"><img id="scan-preview" alt="" hidden /></div>
               <pre class="payload" id="scan-payload"></pre>
               <div class="toolbar">
-                <button class="btn" id="scan-copy" type="button" data-i18n="copy">Copy</button>
-                <a class="btn" id="scan-open" hidden target="_blank" rel="noopener noreferrer" data-i18n="openUrl">Open URL</a>
+                <button class="btn" id="scan-copy" type="button" data-i18n="copy">복사</button>
+                <a class="btn" id="scan-open" hidden target="_blank" rel="noopener noreferrer" data-i18n="openUrl">URL 열기</a>
               </div>
             </aside>
           </div>
@@ -316,15 +316,23 @@
       </div>
 
       <section class="guides">
-        <h2 data-i18n="guides">Guides</h2>
+        <h2 data-i18n="guides">가이드</h2>
         <ul class="guide-list" id="guide-list"></ul>
       </section>
     </main>
 
     <footer class="footer">
       <div class="wrap">
-        <div data-i18n="footerNote">QRLocal never uploads payloads, images, or CSV files.</div>
-        <nav class="footer-links" id="footer-links" aria-label="Sister local tools" data-i18n-aria="sisterNav"></nav>
+        <div data-i18n="footerNote">QRLocal은 내용, 이미지, CSV를 서버로 보내지 않습니다.</div>
+        <nav class="footer-links" id="footer-links" aria-label="같은 로컬 도구" data-i18n-aria="sisterNav">
+          <span>같은 로컬 도구:</span>
+          <a href="https://jinkimshcn.github.io/sheetfix-local/?utm_source=qr-local&amp;utm_medium=sister_cta&amp;utm_campaign=footer&amp;utm_content=kr" target="_blank" rel="noopener noreferrer">SheetFix Local</a>
+          <a href="https://jinkimshcn.github.io/devclean-local/?utm_source=qr-local&amp;utm_medium=sister_cta&amp;utm_campaign=footer&amp;utm_content=kr" target="_blank" rel="noopener noreferrer">DevClean Local</a>
+          <a href="https://jinkimshcn.github.io/imgclean-local/?utm_source=qr-local&amp;utm_medium=sister_cta&amp;utm_campaign=footer&amp;utm_content=kr" target="_blank" rel="noopener noreferrer">ImgClean Local</a>
+          <a href="https://jinkimshcn.github.io/pdf-local/?utm_source=qr-local&amp;utm_medium=sister_cta&amp;utm_campaign=footer&amp;utm_content=kr" target="_blank" rel="noopener noreferrer">PDF Local</a>
+          <a href="https://jinkimshcn.github.io/kbeauty-local/?utm_source=qr-local&amp;utm_medium=sister_cta&amp;utm_campaign=footer&amp;utm_content=kr" target="_blank" rel="noopener noreferrer">K-Beauty Local</a>
+          <a id="cta-store-footer" href="https://jinkim6.gumroad.com/l/2027-kr-free-b2b-deal-tracker-starter?utm_source=qr-local&amp;utm_medium=footer_cta&amp;utm_campaign=b2b_starter_free&amp;utm_content=kr" target="_blank" rel="noopener noreferrer" data-i18n="store">무료 B2B 딜 트래커 스타터 ($0+)</a>
+        </nav>
       </div>
     </footer>
     <script type="module" src="/src/main.ts"></script>

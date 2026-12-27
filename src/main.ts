@@ -30,7 +30,7 @@ type BulkPreviewItem = {
   dataUrl: string;
 };
 
-let lang: Lang = 'en';
+let lang: Lang = 'ko';
 let tab: TabId = 'qr';
 let kind: StructuredKind = 'wifi';
 let bulkItems: BulkPreviewItem[] = [];
@@ -53,7 +53,7 @@ function readLang(): Lang {
   if (isLang(fromQuery)) return fromQuery;
   const stored = localStorage.getItem(LANG_KEY);
   if (isLang(stored)) return stored;
-  return navigator.language.toLowerCase().startsWith('ko') ? 'ko' : 'en';
+  return 'ko';
 }
 
 function readTab(): TabId {
@@ -292,7 +292,6 @@ async function renderBarcode(): Promise<string | null> {
 function updateBulkNextStep(visible: boolean): void {
   const next = $('bulk-next');
   next.hidden = !visible;
-  if (!visible) return;
   ($('cta-sheetfix') as HTMLAnchorElement).href = sisterHref(
     'https://jinkimshcn.github.io/sheetfix-local/',
     lang,
@@ -303,7 +302,7 @@ function updateBulkNextStep(visible: boolean): void {
     lang,
     'bulk_csv'
   );
-  ($('cta-store-result') as HTMLAnchorElement).href = storeResultHref(lang, 'bulk_csv');
+  ($('cta-store-result') as HTMLAnchorElement).href = storeResultHref(lang);
 }
 
 async function renderBulk(): Promise<void> {
@@ -416,6 +415,7 @@ function fillFooter(): void {
     footer.append(link);
   }
   const store = document.createElement('a');
+  store.id = 'cta-store-footer';
   store.href = storeFooterHref(lang);
   store.target = '_blank';
   store.rel = 'noopener noreferrer';
