@@ -5,7 +5,12 @@ export const TABS = ['qr', 'structured', 'barcode', 'bulk', 'scan'] as const;
 export type TabId = (typeof TABS)[number];
 export type Lang = 'en' | 'ko';
 
-export const STORE_HOME = 'https://jinkim6.gumroad.com';
+export const STORE_STARTER = {
+  en: 'https://jinkim6.gumroad.com/l/2027-free-b2b-deal-tracker-starter',
+  ko: 'https://jinkim6.gumroad.com/l/2027-kr-free-b2b-deal-tracker-starter'
+} as const;
+
+export const STORE_CAMPAIGN = 'b2b_starter_free';
 
 export const SISTER_LINKS = [
   { href: 'https://jinkimshcn.github.io/sheetfix-local/', label: 'SheetFix Local', slug: 'sheetfix-local' },
@@ -36,14 +41,28 @@ export function withUtm(
   return url.toString();
 }
 
-export function storeFooterHref(lang: Lang): string {
-  return withUtm(STORE_HOME, lang, 'footer_cta', 'store_home');
+export function storeProductHref(lang: Lang): string {
+  return STORE_STARTER[lang];
 }
 
-export function storeResultHref(lang: Lang, campaign: string): string {
-  return withUtm(STORE_HOME, lang, 'result_cta', campaign);
+export function storeFooterHref(lang: Lang): string {
+  return withUtm(storeProductHref(lang), lang, 'footer_cta', STORE_CAMPAIGN);
+}
+
+export function storeResultHref(lang: Lang): string {
+  return withUtm(storeProductHref(lang), lang, 'result_cta', STORE_CAMPAIGN);
 }
 
 export function sisterHref(href: string, lang: Lang, campaign: string): string {
   return withUtm(href, lang, 'sister_cta', campaign);
+}
+
+export function isBareStoreHome(href: string): boolean {
+  try {
+    const url = new URL(href);
+    if (url.hostname !== 'jinkim6.gumroad.com') return false;
+    return url.pathname === '/' || url.pathname === '';
+  } catch {
+    return false;
+  }
 }
