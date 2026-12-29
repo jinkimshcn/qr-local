@@ -4,7 +4,7 @@ export const STRINGS = {
   en: {
     brand: 'QRLocal',
     headline: 'Make a static QR that never expires',
-    tagline: 'Create a link, Wi-Fi, or card QR in your browser.',
+    tagline: 'Create a link, Wi-Fi, or contact card QR code in your browser.',
     trustLocal: 'On this device',
     trustNoSignup: 'No signup',
     trustNeverExpires: 'Never expires',
