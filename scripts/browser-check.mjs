@@ -252,17 +252,46 @@ if (!exampleReady) throw new Error('example button did not restore the ready pre
 const exampleCanvas = await page.locator('#qr-canvas').evaluate((canvas) => canvas.toDataURL('image/png'));
 if (!exampleCanvas.startsWith('data:image/png')) throw new Error('example button did not draw a QR');
 
+async function assertNoHangul(label) {
+  const text = await page.evaluate(() => document.body.innerText);
+  const hit = text.match(/[\uAC00-\uD7A3\u3131-\u318E]/);
+  if (hit) throw new Error(`${label} EN visible text contains Hangul: ${hit[0]}`);
+}
+
+async function assertResultActionsVisible(previewId, actionId, label) {
+  await page.locator(`#${previewId}`).scrollIntoViewIfNeeded();
+  const previewBox = await page.locator(`#${previewId}`).boundingBox();
+  const actionBox = await page.locator(`#${actionId}`).boundingBox();
+  const viewport = page.viewportSize();
+  if (!previewBox || !actionBox || !viewport) throw new Error(`${label} missing result geometry`);
+  const previewVisible = previewBox.y < viewport.height && previewBox.y + Math.min(previewBox.height, 80) > 0;
+  const actionVisible = actionBox.y >= 0 && actionBox.y + actionBox.height <= viewport.height + 1;
+  if (!previewVisible || !actionVisible) {
+    throw new Error(`${label} result and action are not on one screen`);
+  }
+}
+
+await assertNoHangul('qr-example');
+await assertResultActionsVisible('qr-preview-card', 'qr-png', 'desktop-en-qr');
+
 await page.fill('#qr-text', 'https://example.com/qrlocal-roundtrip');
 await page.waitForTimeout(250);
 const qrPng = await page.locator('#qr-canvas').evaluate((canvas) => canvas.toDataURL('image/png'));
 
 await page.click('#tab-structured');
+await page.click('#wifi-example');
+await page.waitForFunction(() => (document.getElementById('structured-payload')?.textContent || '').includes('QRLocal-Guest'));
+await assertNoHangul('wifi-example');
 await page.click('[data-kind="vcard"]');
 await page.click('#vcard-example');
 await page.waitForFunction(() => (document.getElementById('structured-payload')?.textContent || '').includes('Sample Contact'));
+await assertNoHangul('vcard-example');
 await page.waitForTimeout(200);
 
 await page.click('#tab-barcode');
+await page.click('#barcode-example');
+await page.waitForFunction(() => (document.getElementById('barcode-value')?.value || '') === 'QRLocal-128');
+await assertNoHangul('barcode-example');
 await page.fill('#barcode-value', '590123412345');
 await page.selectOption('#barcode-format', 'EAN13');
 await page.waitForTimeout(200);
@@ -273,6 +302,7 @@ await page.click('#tab-bulk');
 await page.click('#bulk-sample');
 await page.waitForSelector('.bulk-item');
 await page.waitForSelector('#bulk-next:not([hidden])');
+await assertNoHangul('bulk-sample');
 const sheetfixCta = await page.locator('#cta-sheetfix').getAttribute('href');
 const devcleanCta = await page.locator('#cta-devclean').getAttribute('href');
 const resultStore = await page.locator('#cta-store-result').getAttribute('href');
@@ -310,8 +340,28 @@ if (!decoded.includes('https://example.com/qrlocal-roundtrip')) {
   throw new Error(`decode roundtrip failed: ${decoded}`);
 }
 
+await page.setViewportSize({ width: 1280, height: 800 });
+await page.goto(`${origin}/qr-local/?lang=en&tab=qr`, { waitUntil: 'networkidle' });
+await page.waitForSelector('#qr-canvas');
+const firstScreenPrimaries = await page.locator('.btn-primary').evaluateAll((nodes) =>
+  nodes.filter((node) => {
+    const style = getComputedStyle(node);
+    if (style.display === 'none' || style.visibility === 'hidden') return false;
+    const panel = node.closest('[data-panel]');
+    if (panel && panel.hasAttribute('hidden')) return false;
+    const rect = node.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0 && rect.top < 800 && rect.bottom > 0;
+  }).length
+);
+if (firstScreenPrimaries !== 1) throw new Error(`first screen primary CTA count: ${firstScreenPrimaries}`);
+if (await page.locator('.hero-kicker').count()) throw new Error('duplicated brand kicker still present');
+
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(`${origin}/qr-local/?lang=en&tab=qr`, { waitUntil: 'networkidle' });
+await page.click('#qr-example');
+await page.waitForFunction(() => (document.getElementById('qr-payload')?.textContent || '').includes('qrlocal-example'));
+await assertResultActionsVisible('qr-preview-card', 'qr-png', 'mobile-en-qr');
+await assertNoHangul('mobile-qr-example');
 const undersized = await page.evaluate(() => {
   const nodes = [...document.querySelectorAll('button, .btn, .tab, .file-btn, .kind-btn, .footer a')];
   return nodes

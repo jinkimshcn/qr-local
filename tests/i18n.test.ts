@@ -14,4 +14,11 @@ describe('i18n strings', () => {
       expect(STRINGS[lang].previewEmpty.length).toBeGreaterThan(8);
     }
   });
+
+  it('keeps every English UI string free of Hangul', () => {
+    const hangul = /[\uAC00-\uD7A3\u3131-\u318E]/;
+    for (const [key, value] of Object.entries(STRINGS.en)) {
+      expect(hangul.test(value), key).toBe(false);
+    }
+  });
 });

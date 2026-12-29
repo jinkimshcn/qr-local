@@ -87,7 +87,6 @@
 
     <main class="wrap">
       <section class="hero">
-        <p class="hero-kicker" data-i18n="brand">QRLocal</p>
         <h1 data-i18n="headline">만료 없는 정적 QR을 바로 만드세요</h1>
         <p data-i18n="tagline">URL·Wi-Fi·명함을 이 브라우저에서만 그립니다. 가입과 업로드는 없습니다.</p>
         <ul class="trust-row">
@@ -116,10 +115,8 @@
                 <label for="qr-text" data-i18n="content">내용</label>
                 <textarea id="qr-text" data-i18n-placeholder="contentPh" spellcheck="false" autocomplete="off">https://example.com</textarea>
               </div>
-              <div class="toolbar">
-                <button class="btn btn-primary" id="qr-example" type="button" data-i18n="tryExample">예시로 바로 보기</button>
-                <button class="btn" id="qr-png" type="button" data-i18n="downloadPng">PNG 1024 저장</button>
-                <button class="btn" id="qr-svg" type="button" data-i18n="downloadSvg">SVG 저장</button>
+              <div class="toolbar toolbar-single">
+                <button class="btn btn-ghost" id="qr-example" type="button" data-i18n="tryExample">예시로 바로 보기</button>
               </div>
               <p class="status" id="qr-status"></p>
             </div>
@@ -133,6 +130,10 @@
                   <canvas id="qr-canvas" width="512" height="512"></canvas>
                   <p class="preview-empty" id="qr-empty" hidden data-i18n="previewEmpty">URL을 붙여 넣거나 예시를 누르면 여기에 코드가 나타납니다.</p>
                 </div>
+              </div>
+              <div class="toolbar preview-actions">
+                <button class="btn btn-primary" id="qr-png" type="button" data-i18n="downloadPng">PNG 1024 저장</button>
+                <button class="btn" id="qr-svg" type="button" data-i18n="downloadSvg">SVG 저장</button>
               </div>
               <span class="meta" data-i18n="payload">인코딩된 내용</span>
               <pre class="payload" id="qr-payload"></pre>
@@ -186,6 +187,9 @@
           <div class="layout layout-spaced">
             <div class="stack">
               <div class="stack" data-kind-form="wifi">
+                <div class="toolbar toolbar-single">
+                  <button class="btn btn-ghost" id="wifi-example" type="button" data-i18n="tryWifiExample">Wi-Fi 예시 넣기</button>
+                </div>
                 <div class="field"><label for="wifi-ssid" data-i18n="ssid">네트워크 이름(SSID)</label><input id="wifi-ssid" type="text" value="QRLocal-Guest" /></div>
                 <div class="grid-2">
                   <div class="field">
@@ -201,8 +205,8 @@
                 <label class="check"><input id="wifi-hidden" type="checkbox" /><span data-i18n="hidden">숨김 네트워크</span></label>
               </div>
               <div class="stack" data-kind-form="vcard" hidden>
-                <div class="toolbar">
-                  <button class="btn btn-primary" id="vcard-example" type="button" data-i18n="tryVcardExample">명함 예시 넣기</button>
+                <div class="toolbar toolbar-single">
+                  <button class="btn btn-ghost" id="vcard-example" type="button" data-i18n="tryVcardExample">명함 예시 넣기</button>
                 </div>
                 <div class="field"><label for="vcard-name" data-i18n="name">이름</label><input id="vcard-name" type="text" value="Jin Kim" /></div>
                 <div class="grid-2">
@@ -232,18 +236,18 @@
                 <div class="field"><label for="cal-location" data-i18n="location">장소</label><input id="cal-location" type="text" value="Room 2" /></div>
                 <div class="field"><label for="cal-description" data-i18n="description">설명</label><textarea id="cal-description">Local calendar QR</textarea></div>
               </div>
-              <div class="toolbar">
-                <button class="btn btn-primary" id="structured-png" type="button" data-i18n="downloadPng">PNG 1024 저장</button>
-                <button class="btn" id="structured-svg" type="button" data-i18n="downloadSvg">SVG 저장</button>
-              </div>
               <p class="status" id="structured-status"></p>
             </div>
-            <aside class="preview-card">
+            <aside class="preview-card" id="structured-preview-card">
               <div class="preview-head">
                 <strong data-i18n="preview">미리보기</strong>
                 <span class="ready-pill" id="structured-ready" data-i18n="previewReady">스캔 가능</span>
               </div>
               <div class="preview-frame"><div class="qr-box"><canvas id="structured-canvas" width="512" height="512"></canvas></div></div>
+              <div class="toolbar preview-actions">
+                <button class="btn btn-primary" id="structured-png" type="button" data-i18n="downloadPng">PNG 1024 저장</button>
+                <button class="btn" id="structured-svg" type="button" data-i18n="downloadSvg">SVG 저장</button>
+              </div>
               <span class="meta" data-i18n="payload">인코딩된 내용</span>
               <pre class="payload" id="structured-payload"></pre>
             </aside>
@@ -270,6 +274,9 @@
                   <input id="barcode-value" type="text" value="QRLocal-128" />
                 </div>
               </div>
+              <div class="toolbar toolbar-single">
+                <button class="btn btn-ghost" id="barcode-example" type="button" data-i18n="tryBarcodeExample">바코드 예시 넣기</button>
+              </div>
               <div class="grid-3">
                 <div class="field"><label for="barcode-width" data-i18n="barWidth">막대 너비</label><input id="barcode-width" type="number" min="1" max="6" value="2" /></div>
                 <div class="field"><label for="barcode-height" data-i18n="barHeight">막대 높이</label><input id="barcode-height" type="number" min="40" max="240" value="100" /></div>
@@ -279,15 +286,15 @@
                 </div>
               </div>
               <label class="check"><input id="barcode-text" type="checkbox" checked /><span data-i18n="showText">숫자·문자 표시</span></label>
-              <div class="toolbar">
+              <p class="status" id="barcode-status"></p>
+            </div>
+            <aside class="preview-card" id="barcode-preview-card">
+              <strong data-i18n="preview">미리보기</strong>
+              <div class="preview-frame"><canvas id="barcode-canvas"></canvas></div>
+              <div class="toolbar preview-actions">
                 <button class="btn btn-primary" id="barcode-png" type="button" data-i18n="downloadPng">PNG 1024 저장</button>
                 <button class="btn" id="barcode-svg" type="button" data-i18n="downloadSvg">SVG 저장</button>
               </div>
-              <p class="status" id="barcode-status"></p>
-            </div>
-            <aside class="preview-card">
-              <strong data-i18n="preview">미리보기</strong>
-              <div class="preview-frame"><canvas id="barcode-canvas"></canvas></div>
             </aside>
           </div>
         </section>
@@ -299,14 +306,18 @@
               <label for="bulk-csv" data-i18n="csvPaste">CSV 행</label>
               <textarea id="bulk-csv" data-i18n-placeholder="csvPh"></textarea>
             </div>
-            <div class="toolbar">
+            <div class="toolbar toolbar-pair">
               <label class="file-btn"><span data-i18n="uploadCsv">CSV 올리기</span><input id="bulk-file" type="file" accept=".csv,text/csv,text/plain" hidden /></label>
-              <button class="btn" id="bulk-sample" type="button" data-i18n="loadSample">샘플 넣기</button>
-              <button class="btn btn-primary" id="bulk-zip" type="button" data-i18n="buildZip">ZIP 저장</button>
+              <button class="btn btn-ghost" id="bulk-sample" type="button" data-i18n="loadSample">샘플 넣기</button>
             </div>
             <p class="status" id="bulk-status"></p>
-            <strong data-i18n="previewGrid">미리보기 격자</strong>
-            <div class="bulk-grid" id="bulk-grid"></div>
+            <div class="preview-card" id="bulk-preview-card">
+              <strong data-i18n="previewGrid">미리보기 격자</strong>
+              <div class="bulk-grid" id="bulk-grid"></div>
+              <div class="toolbar preview-actions preview-actions-single">
+                <button class="btn btn-primary" id="bulk-zip" type="button" data-i18n="buildZip">ZIP 저장</button>
+              </div>
+            </div>
             <aside class="next-step" id="bulk-next" hidden>
               <p data-i18n="nextStepBulk">CSV가 준비되었습니다. SheetFix Local에서 인코딩을 정리하거나 DevClean Local에서 CSV·JSON을 변환하세요. 모두 이 기기에서 처리됩니다. 이 QR로 모은 B2B 리드는 무료 딜 트래커 스타터로 이어서 관리하세요.</p>
               <div class="toolbar">

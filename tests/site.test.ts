@@ -96,6 +96,8 @@ describe('home page static HTML', () => {
     expect(html).toContain('data-i18n="headline"');
     expect(html).toContain('id="qr-example"');
     expect(html).toContain('id="vcard-example"');
+    expect(html).not.toContain('hero-kicker');
+    expect(html).toContain('id="qr-preview-card"');
     expect(html).toContain('data-i18n="trustNoSignup"');
     expect(html).toContain('connect-src \'none\'');
     expect(html).not.toMatch(/qrcode-monkey|the-qrcode-generator|goqr\.me|me-qr\.com|qr-code-generator\.com/i);

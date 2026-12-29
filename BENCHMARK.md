@@ -44,9 +44,11 @@ Mapped to the findings above:
 - Added a trust row under the hero (local processing, no signup, static codes that do not expire) while keeping the existing header privacy badge.
 - Added **Try an example** on the URL/text QR panel. It fills a sample URL and redraws the preview immediately.
 - Added **Try a sample card** on the vCard form so the business-card path has the same one-click result.
-- Moved download actions next to the first input and collapsed style / error-correction controls.
+- Kept **Try an example** next to the input as a ghost button, and moved the single filled download CTA into the preview panel.
+- Collapsed style / error-correction controls.
 - Reordered the mobile layout so the preview follows the first action instead of sitting under the full settings stack.
-- Tightened the mobile header, made tool tabs a single scrollable row, and enlarged the empty/error preview states.
+- After an example result appears, the preview scrolls into view so the code and download buttons share one screen.
+- Tightened the mobile header, made tool tabs a single scrollable row, kept Korean copy on `word-break: keep-all`, and stopped action rows from leaving a single orphaned button.
 - Left Gumroad CTA count, UTM mapping, language behavior, sister links, CSP, and local-only runtime unchanged.
 
 ## Guardrails kept

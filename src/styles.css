@@ -52,7 +52,9 @@ img, canvas, svg { max-width: 100%; }
   display: inline-flex; align-items: center; gap: 8px;
   color: var(--accent-2); font-size: 12px; font-family: var(--mono);
   background: #102018; border: 1px solid #2f5a45; border-radius: 999px; padding: 4px 10px;
+  word-break: keep-all;
 }
+.trust-row li, .badge, .ready-pill { word-break: keep-all; }
 .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .topbar .badge, .meta {
   font-family: var(--mono); border: 1px solid var(--line); color: var(--muted);
@@ -70,18 +72,17 @@ img, canvas, svg { max-width: 100%; }
 .btn:hover, .tab:hover, .file-btn:hover, .kind-btn:hover, .lang-btn:hover { border-color: var(--accent); }
 .btn-primary { background: #173154; border-color: #3d6ea8; }
 .btn-primary:hover { border-color: var(--accent); }
+.btn-ghost { background: transparent; border-color: var(--line-strong); color: var(--text); }
+.btn-ghost:hover { border-color: var(--accent); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-.hero { padding: 22px 0 6px; min-height: 168px; }
-.hero-kicker {
-  margin: 0 0 8px;
-  color: var(--accent-2);
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-}
+.hero { padding: 16px 0 4px; min-height: 132px; }
 .hero h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 40px); line-height: 1.18; max-width: 18ch; word-break: keep-all; }
-.hero p { color: var(--muted); max-width: 62ch; margin: 0; }
+.hero p { color: var(--muted); max-width: 62ch; margin: 0; word-break: keep-all; }
+html[lang="ko"] :is(h1, h2, h3, p, .privacy, .badge, .trust-row li, .lead, label, button, summary, small, .ready-pill, .preview-empty, .status) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
 .trust-row {
   display: flex; flex-wrap: wrap; gap: 8px;
   list-style: none; padding: 0; margin: 14px 0 0;
@@ -144,12 +145,22 @@ input[type="color"] { padding: 4px; height: 44px; }
 select { height: 44px; }
 textarea { resize: vertical; min-height: 112px; font-family: var(--mono); font-size: 16px; line-height: 1.45; }
 .toolbar, .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toolbar-single .btn, .toolbar-single .file-btn { width: 100%; }
+.toolbar-pair { display: grid; grid-template-columns: 1fr 1fr; }
+.toolbar-pair .btn, .toolbar-pair .file-btn { width: 100%; }
+.preview-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.preview-actions .btn { width: 100%; white-space: nowrap; padding-inline: 8px; font-size: 14px; }
+.preview-actions-single { grid-template-columns: 1fr; }
 .preview-card {
-  border: 1px solid var(--line); background: #0d1118; border-radius: 12px; padding: 16px;
-  display: grid; gap: 12px; align-content: start;
+  border: 1px solid var(--line); background: #0d1118; border-radius: 12px; padding: 12px;
+  display: grid; gap: 10px; align-content: start;
 }
 .preview-frame {
-  min-height: 280px; display: grid; place-items: center; background:
+  min-height: 220px; display: grid; place-items: center; background:
     linear-gradient(45deg, #151a22 25%, transparent 25%) 0 0 / 16px 16px,
     linear-gradient(-45deg, #151a22 25%, transparent 25%) 0 0 / 16px 16px,
     #10151d;
@@ -162,7 +173,7 @@ textarea { resize: vertical; min-height: 112px; font-family: var(--mono); font-s
   background: #fff;
 }
 .qr-box {
-  width: min(100%, 320px);
+  width: min(100%, 240px);
 }
 .qr-box canvas {
   width: 100% !important;
@@ -265,12 +276,21 @@ textarea { resize: vertical; min-height: 112px; font-family: var(--mono); font-s
   .trust-row li { font-size: 11px; padding: 5px 8px; }
   .panel .lead { display: none; }
   .panel { padding: 14px; }
-  .tabs {
+  .tabs, .row {
     flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px;
     -webkit-overflow-scrolling: touch; scrollbar-width: thin;
   }
-  .tab { flex: 0 0 auto; }
-  .preview-frame { min-height: 200px; padding: 12px; }
+  .tab, .kind-btn { flex: 0 0 auto; }
+  .toolbar:not(.preview-actions):not(.toolbar-pair):not(.toolbar-single) {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .toolbar:not(.preview-actions):not(.toolbar-pair):not(.toolbar-single) .btn,
+  .toolbar:not(.preview-actions):not(.toolbar-pair):not(.toolbar-single) .file-btn {
+    width: 100%;
+  }
+  .preview-frame { min-height: 180px; padding: 10px; }
+  .qr-box { width: min(100%, 200px); }
   textarea { min-height: 84px; }
   .tabs { margin: 12px 0 10px; }
   .tabs, .toolbar, .row, .footer-links, .landing-actions { max-width: 100%; }

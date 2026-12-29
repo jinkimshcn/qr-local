@@ -166,11 +166,20 @@ function currentQrOptions(): QrOptions {
 const SAMPLE_QR_TEXT = 'https://example.com/qrlocal-example';
 const SAMPLE_VCARD = {
   name: 'Sample Contact',
-  phone: '+82 10-0000-0000',
+  phone: '+1 555 0100',
   email: 'hello@example.com',
   org: 'Example Studio',
   url: 'https://example.com/card'
 };
+const SAMPLE_WIFI = {
+  ssid: 'QRLocal-Guest',
+  password: 'localonly1'
+};
+const SAMPLE_BARCODE = 'QRLocal-128';
+
+function revealOutput(id: string): void {
+  $(id).scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'auto' });
+}
 
 function setQrPreviewState(state: 'ready' | 'empty' | 'error'): void {
   const canvas = $('qr-canvas') as HTMLCanvasElement;
@@ -185,7 +194,7 @@ function setQrPreviewState(state: 'ready' | 'empty' | 'error'): void {
 }
 
 function fitQrCanvas(canvas: HTMLCanvasElement): void {
-  const size = Math.min(320, canvas.parentElement?.clientWidth || 320);
+  const size = Math.min(240, canvas.parentElement?.clientWidth || 240);
   canvas.style.width = `${size}px`;
   canvas.style.height = `${size}px`;
 }
@@ -217,7 +226,10 @@ async function renderQr(): Promise<void> {
 
 function loadQrExample(): void {
   ($('qr-text') as HTMLTextAreaElement).value = SAMPLE_QR_TEXT;
-  void renderQr().then(() => setStatus('qr-status', t(lang, 'exampleLoaded'), 'ok'));
+  void renderQr().then(() => {
+    setStatus('qr-status', t(lang, 'exampleLoaded'), 'ok');
+    revealOutput('qr-preview-card');
+  });
 }
 
 function loadVcardExample(): void {
@@ -227,7 +239,31 @@ function loadVcardExample(): void {
   ($('vcard-email') as HTMLInputElement).value = SAMPLE_VCARD.email;
   ($('vcard-org') as HTMLInputElement).value = SAMPLE_VCARD.org;
   ($('vcard-url') as HTMLInputElement).value = SAMPLE_VCARD.url;
-  void renderStructured().then(() => setStatus('structured-status', t(lang, 'exampleLoaded'), 'ok'));
+  void renderStructured().then(() => {
+    setStatus('structured-status', t(lang, 'exampleLoaded'), 'ok');
+    revealOutput('structured-preview-card');
+  });
+}
+
+function loadWifiExample(): void {
+  setKind('wifi');
+  ($('wifi-ssid') as HTMLInputElement).value = SAMPLE_WIFI.ssid;
+  ($('wifi-password') as HTMLInputElement).value = SAMPLE_WIFI.password;
+  ($('wifi-auth') as HTMLSelectElement).value = 'WPA';
+  ($('wifi-hidden') as HTMLInputElement).checked = false;
+  void renderStructured().then(() => {
+    setStatus('structured-status', t(lang, 'exampleLoaded'), 'ok');
+    revealOutput('structured-preview-card');
+  });
+}
+
+function loadBarcodeExample(): void {
+  ($('barcode-format') as HTMLSelectElement).value = 'CODE128';
+  ($('barcode-value') as HTMLInputElement).value = SAMPLE_BARCODE;
+  void renderBarcode().then(() => {
+    setStatus('barcode-status', t(lang, 'exampleLoaded'), 'ok');
+    revealOutput('barcode-preview-card');
+  });
 }
 
 function structuredData() {
@@ -519,6 +555,8 @@ function bind(): void {
   });
   $('qr-example').addEventListener('click', () => loadQrExample());
   $('vcard-example').addEventListener('click', () => loadVcardExample());
+  $('wifi-example').addEventListener('click', () => loadWifiExample());
+  $('barcode-example').addEventListener('click', () => loadBarcodeExample());
   $('qr-png').addEventListener('click', async () => {
     const options = currentQrOptions();
     if (!validateQrOptions(options).ok) return;
@@ -576,7 +614,7 @@ function bind(): void {
   });
   $('bulk-sample').addEventListener('click', () => {
     ($('bulk-csv') as HTMLTextAreaElement).value = SAMPLE_BULK_CSV;
-    void renderBulk();
+    void renderBulk().then(() => revealOutput('bulk-preview-card'));
   });
   $('bulk-zip').addEventListener('click', async () => {
     if (!bulkItems.length) await renderBulk();
