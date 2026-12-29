@@ -240,12 +240,26 @@ await page.click('#lang-en');
 await page.waitForTimeout(150);
 assertStarterState(await collectHomeState(page), 'en');
 
+await page.fill('#qr-text', '');
+await page.waitForSelector('#qr-empty:not([hidden])');
+const emptyCopy = await page.locator('#qr-empty').textContent();
+if (!emptyCopy) throw new Error('empty preview copy missing');
+
+await page.click('#qr-example');
+await page.waitForFunction(() => (document.getElementById('qr-payload')?.textContent || '').includes('qrlocal-example'));
+const exampleReady = await page.locator('#qr-ready').isVisible();
+if (!exampleReady) throw new Error('example button did not restore the ready preview');
+const exampleCanvas = await page.locator('#qr-canvas').evaluate((canvas) => canvas.toDataURL('image/png'));
+if (!exampleCanvas.startsWith('data:image/png')) throw new Error('example button did not draw a QR');
+
 await page.fill('#qr-text', 'https://example.com/qrlocal-roundtrip');
 await page.waitForTimeout(250);
 const qrPng = await page.locator('#qr-canvas').evaluate((canvas) => canvas.toDataURL('image/png'));
 
 await page.click('#tab-structured');
 await page.click('[data-kind="vcard"]');
+await page.click('#vcard-example');
+await page.waitForFunction(() => (document.getElementById('structured-payload')?.textContent || '').includes('Sample Contact'));
 await page.waitForTimeout(200);
 
 await page.click('#tab-barcode');

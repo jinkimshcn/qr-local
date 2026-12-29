@@ -163,6 +163,27 @@ function currentQrOptions(): QrOptions {
   return { text: ($('qr-text') as HTMLTextAreaElement).value, ...qrStyle() };
 }
 
+const SAMPLE_QR_TEXT = 'https://example.com/qrlocal-example';
+const SAMPLE_VCARD = {
+  name: 'Sample Contact',
+  phone: '+82 10-0000-0000',
+  email: 'hello@example.com',
+  org: 'Example Studio',
+  url: 'https://example.com/card'
+};
+
+function setQrPreviewState(state: 'ready' | 'empty' | 'error'): void {
+  const canvas = $('qr-canvas') as HTMLCanvasElement;
+  const empty = $('qr-empty');
+  const ready = $('qr-ready');
+  const isEmpty = state !== 'ready';
+  canvas.hidden = isEmpty;
+  empty.hidden = !isEmpty;
+  ready.hidden = state !== 'ready';
+  if (state === 'empty') empty.textContent = t(lang, 'previewEmpty');
+  if (state === 'error') empty.textContent = t(lang, 'errorEmpty');
+}
+
 function fitQrCanvas(canvas: HTMLCanvasElement): void {
   const size = Math.min(320, canvas.parentElement?.clientWidth || 320);
   canvas.style.width = `${size}px`;
@@ -174,19 +195,39 @@ async function renderQr(): Promise<void> {
   const checked = validateQrOptions(options);
   $('qr-payload').textContent = options.text;
   if (!checked.ok) {
-    setStatus('qr-status', errorMessage(lang, checked.error), 'error');
+    const empty = checked.error === 'empty';
+    setQrPreviewState(empty ? 'empty' : 'error');
+    if (empty) $('qr-payload').textContent = '';
+    setStatus('qr-status', empty ? t(lang, 'emptyPreview') : errorMessage(lang, checked.error), empty ? '' : 'error');
     return;
   }
   try {
     const canvas = $('qr-canvas') as HTMLCanvasElement;
     await drawQrToCanvas(canvas, options, 512);
     fitQrCanvas(canvas);
+    setQrPreviewState('ready');
     const contrast = contrastRatio(options.fg, options.bg);
     if (contrast < 3) setStatus('qr-status', t(lang, 'lowContrast'), 'warn');
     else setStatus('qr-status', '', 'ok');
   } catch {
+    setQrPreviewState('error');
     setStatus('qr-status', errorMessage(lang, 'empty'), 'error');
   }
+}
+
+function loadQrExample(): void {
+  ($('qr-text') as HTMLTextAreaElement).value = SAMPLE_QR_TEXT;
+  void renderQr().then(() => setStatus('qr-status', t(lang, 'exampleLoaded'), 'ok'));
+}
+
+function loadVcardExample(): void {
+  setKind('vcard');
+  ($('vcard-name') as HTMLInputElement).value = SAMPLE_VCARD.name;
+  ($('vcard-phone') as HTMLInputElement).value = SAMPLE_VCARD.phone;
+  ($('vcard-email') as HTMLInputElement).value = SAMPLE_VCARD.email;
+  ($('vcard-org') as HTMLInputElement).value = SAMPLE_VCARD.org;
+  ($('vcard-url') as HTMLInputElement).value = SAMPLE_VCARD.url;
+  void renderStructured().then(() => setStatus('structured-status', t(lang, 'exampleLoaded'), 'ok'));
 }
 
 function structuredData() {
@@ -233,6 +274,7 @@ async function renderStructured(): Promise<QrOptions | null> {
   const encoded = encodeStructured(kind, structuredData());
   if (!encoded.ok || !encoded.payload) {
     $('structured-payload').textContent = '';
+    $('structured-ready').hidden = true;
     setStatus('structured-status', errorMessage(lang, encoded.error), 'error');
     return null;
   }
@@ -248,6 +290,7 @@ async function renderStructured(): Promise<QrOptions | null> {
   const canvas = $('structured-canvas') as HTMLCanvasElement;
   await drawQrToCanvas(canvas, options, 512);
   fitQrCanvas(canvas);
+  $('structured-ready').hidden = false;
   setStatus('structured-status', '', 'ok');
   return options;
 }
@@ -459,6 +502,7 @@ function bind(): void {
     fillFooter();
     syncUrl();
     void renderActiveTab();
+    if (!($('qr-text') as HTMLTextAreaElement).value.trim()) setQrPreviewState('empty');
   });
   $('lang-ko').addEventListener('click', () => {
     lang = 'ko';
@@ -467,11 +511,14 @@ function bind(): void {
     fillFooter();
     syncUrl();
     void renderActiveTab();
+    if (!($('qr-text') as HTMLTextAreaElement).value.trim()) setQrPreviewState('empty');
   });
 
   ['qr-text', 'qr-ecc', 'qr-fg', 'qr-bg', 'qr-margin', 'qr-badge'].forEach((id) => {
     $(id).addEventListener('input', () => void renderQr());
   });
+  $('qr-example').addEventListener('click', () => loadQrExample());
+  $('vcard-example').addEventListener('click', () => loadVcardExample());
   $('qr-png').addEventListener('click', async () => {
     const options = currentQrOptions();
     if (!validateQrOptions(options).ok) return;

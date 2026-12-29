@@ -91,4 +91,13 @@ describe('home page static HTML', () => {
     expect(html).not.toMatch(/https:\/\/jinkim6\.gumroad\.com\/(?:\?|"|')/);
     expect(html).not.toMatch(/coupang|amazon|affiliate/i);
   });
+
+  it('ships a benefit headline, example actions, and local trust chips', () => {
+    expect(html).toContain('data-i18n="headline"');
+    expect(html).toContain('id="qr-example"');
+    expect(html).toContain('id="vcard-example"');
+    expect(html).toContain('data-i18n="trustNoSignup"');
+    expect(html).toContain('connect-src \'none\'');
+    expect(html).not.toMatch(/qrcode-monkey|the-qrcode-generator|goqr\.me|me-qr\.com|qr-code-generator\.com/i);
+  });
 });

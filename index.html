@@ -87,8 +87,14 @@
 
     <main class="wrap">
       <section class="hero">
-        <h1 data-i18n="brand">QRLocal</h1>
-        <p data-i18n="tagline">정적 QR, 바코드, CSV 대량 QR을 이 브라우저 안에서만 만듭니다.</p>
+        <p class="hero-kicker" data-i18n="brand">QRLocal</p>
+        <h1 data-i18n="headline">만료 없는 정적 QR을 바로 만드세요</h1>
+        <p data-i18n="tagline">URL·Wi-Fi·명함을 이 브라우저에서만 그립니다. 가입과 업로드는 없습니다.</p>
+        <ul class="trust-row">
+          <li data-i18n="trustLocal">이 기기에만 처리</li>
+          <li data-i18n="trustNoSignup">가입 없음</li>
+          <li data-i18n="trustNeverExpires">정적 코드 · 만료 없음</li>
+        </ul>
       </section>
 
       <div id="tool" tabindex="-1">
@@ -103,54 +109,68 @@
         </nav>
 
         <section class="panel active" id="panel-qr" data-panel="qr" role="tabpanel" aria-labelledby="tab-qr">
-          <p class="lead" data-i18n="qrLead">URL이나 텍스트를 정적 QR로 만듭니다. 내용이 이미지 안에 들어 있어 만료되지 않습니다.</p>
-          <div class="layout">
-            <div class="stack">
+          <p class="lead" data-i18n="qrLead">URL이나 텍스트를 붙여 넣으면 바로 미리보기가 갱신됩니다. 예시를 눌러 결과를 먼저 확인할 수 있습니다.</p>
+          <div class="layout layout-qr">
+            <div class="stack composer">
               <div class="field">
                 <label for="qr-text" data-i18n="content">내용</label>
-                <textarea id="qr-text" data-i18n-placeholder="contentPh">https://example.com</textarea>
-              </div>
-              <div class="grid-3">
-                <div class="field">
-                  <label for="qr-ecc" data-i18n="ecc">오류 복원</label>
-                  <select id="qr-ecc">
-                    <option value="L">L · 7%</option>
-                    <option value="M" selected>M · 15%</option>
-                    <option value="Q">Q · 25%</option>
-                    <option value="H">H · 30%</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="qr-fg" data-i18n="fg">전경색</label>
-                  <input id="qr-fg" type="color" value="#111111" />
-                </div>
-                <div class="field">
-                  <label for="qr-bg" data-i18n="bg">배경색</label>
-                  <input id="qr-bg" type="color" value="#ffffff" />
-                </div>
-              </div>
-              <div class="grid-2">
-                <div class="field">
-                  <label for="qr-margin" data-i18n="margin">여백</label>
-                  <input id="qr-margin" type="number" min="0" max="16" value="4" />
-                </div>
-                <div class="field">
-                  <label for="qr-badge" data-i18n="badge">가운데 배지</label>
-                  <input id="qr-badge" type="text" maxlength="18" data-i18n-placeholder="badgePh" />
-                </div>
+                <textarea id="qr-text" data-i18n-placeholder="contentPh" spellcheck="false" autocomplete="off">https://example.com</textarea>
               </div>
               <div class="toolbar">
-                <button class="btn btn-primary" id="qr-png" type="button" data-i18n="downloadPng">PNG 1024 저장</button>
+                <button class="btn btn-primary" id="qr-example" type="button" data-i18n="tryExample">예시로 바로 보기</button>
+                <button class="btn" id="qr-png" type="button" data-i18n="downloadPng">PNG 1024 저장</button>
                 <button class="btn" id="qr-svg" type="button" data-i18n="downloadSvg">SVG 저장</button>
               </div>
               <p class="status" id="qr-status"></p>
             </div>
-            <aside class="preview-card">
-              <strong data-i18n="preview">미리보기</strong>
-              <div class="preview-frame"><div class="qr-box"><canvas id="qr-canvas" width="512" height="512"></canvas></div></div>
+            <aside class="preview-card" id="qr-preview-card">
+              <div class="preview-head">
+                <strong data-i18n="preview">미리보기</strong>
+                <span class="ready-pill" id="qr-ready" data-i18n="previewReady">스캔 가능</span>
+              </div>
+              <div class="preview-frame">
+                <div class="qr-box">
+                  <canvas id="qr-canvas" width="512" height="512"></canvas>
+                  <p class="preview-empty" id="qr-empty" hidden data-i18n="previewEmpty">URL을 붙여 넣거나 예시를 누르면 여기에 코드가 나타납니다.</p>
+                </div>
+              </div>
               <span class="meta" data-i18n="payload">인코딩된 내용</span>
               <pre class="payload" id="qr-payload"></pre>
             </aside>
+            <details class="advanced">
+              <summary data-i18n="advancedOptions">스타일과 오류 복원</summary>
+              <div class="stack">
+                <div class="grid-3">
+                  <div class="field">
+                    <label for="qr-ecc" data-i18n="ecc">오류 복원</label>
+                    <select id="qr-ecc">
+                      <option value="L">L · 7%</option>
+                      <option value="M" selected>M · 15%</option>
+                      <option value="Q">Q · 25%</option>
+                      <option value="H">H · 30%</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="qr-fg" data-i18n="fg">전경색</label>
+                    <input id="qr-fg" type="color" value="#111111" />
+                  </div>
+                  <div class="field">
+                    <label for="qr-bg" data-i18n="bg">배경색</label>
+                    <input id="qr-bg" type="color" value="#ffffff" />
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="qr-margin" data-i18n="margin">여백</label>
+                    <input id="qr-margin" type="number" min="0" max="16" value="4" />
+                  </div>
+                  <div class="field">
+                    <label for="qr-badge" data-i18n="badge">가운데 배지</label>
+                    <input id="qr-badge" type="text" maxlength="18" data-i18n-placeholder="badgePh" />
+                  </div>
+                </div>
+              </div>
+            </details>
           </div>
         </section>
 
@@ -181,6 +201,9 @@
                 <label class="check"><input id="wifi-hidden" type="checkbox" /><span data-i18n="hidden">숨김 네트워크</span></label>
               </div>
               <div class="stack" data-kind-form="vcard" hidden>
+                <div class="toolbar">
+                  <button class="btn btn-primary" id="vcard-example" type="button" data-i18n="tryVcardExample">명함 예시 넣기</button>
+                </div>
                 <div class="field"><label for="vcard-name" data-i18n="name">이름</label><input id="vcard-name" type="text" value="Jin Kim" /></div>
                 <div class="grid-2">
                   <div class="field"><label for="vcard-phone" data-i18n="phone">전화</label><input id="vcard-phone" type="tel" value="+82 10-1234-5678" /></div>
@@ -216,7 +239,10 @@
               <p class="status" id="structured-status"></p>
             </div>
             <aside class="preview-card">
-              <strong data-i18n="preview">미리보기</strong>
+              <div class="preview-head">
+                <strong data-i18n="preview">미리보기</strong>
+                <span class="ready-pill" id="structured-ready" data-i18n="previewReady">스캔 가능</span>
+              </div>
               <div class="preview-frame"><div class="qr-box"><canvas id="structured-canvas" width="512" height="512"></canvas></div></div>
               <span class="meta" data-i18n="payload">인코딩된 내용</span>
               <pre class="payload" id="structured-payload"></pre>
