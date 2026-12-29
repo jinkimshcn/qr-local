@@ -175,11 +175,29 @@ async function verifyHome({ viewport, path, lang, label }) {
   }
   const cls = await measureCls(page);
   clsReport[label] = Number(cls.toFixed(4));
-  if (cls >= 0.05) throw new Error(`${label} CLS ${cls}`);
+  if (cls > 0.02) throw new Error(`${label} CLS ${cls}`);
 
   if (viewport.width === 390) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
     if (overflow) throw new Error(`${label} mobile horizontal overflow`);
+    const headerH = await page.locator('.topbar').evaluate((node) => node.getBoundingClientRect().height);
+    if (headerH > 80) throw new Error(`${label} mobile header ${headerH}px`);
+    const headerLines = await page.evaluate(() => {
+      const brand = document.querySelector('.brand')?.getBoundingClientRect();
+      const lang = document.querySelector('.top-actions')?.getBoundingClientRect();
+      const privacy = document.getElementById('privacy-badge')?.getBoundingClientRect();
+      if (!brand || !lang || !privacy) return 99;
+      const sameRow = brand.top < lang.bottom && lang.top < brand.bottom;
+      const privacyBelow = privacy.top >= Math.max(brand.bottom, lang.bottom) - 2;
+      const privacyOneLine = privacy.height <= 24;
+      return sameRow && privacyBelow && privacyOneLine ? 2 : 3;
+    });
+    if (headerLines > 2) throw new Error(`${label} mobile header is more than 2 lines`);
+    const chipCount = await page.locator('.trust-row li').count();
+    if (chipCount > 3) throw new Error(`${label} trust chips: ${chipCount}`);
+    if (await page.locator('.hero .badge, .hero-kicker, [data-i18n="noNetwork"]').count()) {
+      throw new Error(`${label} extra hero trust badge still present`);
+    }
   }
 
   cookies.push(...(await context.cookies()));
@@ -239,6 +257,9 @@ assertStarterState(await collectHomeState(page), 'ko');
 await page.click('#lang-en');
 await page.waitForTimeout(150);
 assertStarterState(await collectHomeState(page), 'en');
+const langCls = await measureCls(page);
+clsReport['desktop-en-lang-toggle'] = Number(langCls.toFixed(4));
+if (langCls > 0.02) throw new Error(`desktop-en-lang-toggle CLS ${langCls}`);
 
 await page.fill('#qr-text', '');
 await page.waitForSelector('#qr-empty:not([hidden])');
@@ -249,6 +270,9 @@ await page.click('#qr-example');
 await page.waitForFunction(() => (document.getElementById('qr-payload')?.textContent || '').includes('qrlocal-example'));
 const exampleReady = await page.locator('#qr-ready').isVisible();
 if (!exampleReady) throw new Error('example button did not restore the ready preview');
+const exampleCls = await measureCls(page);
+clsReport['desktop-en-example'] = Number(exampleCls.toFixed(4));
+if (exampleCls > 0.02) throw new Error(`desktop-en-example CLS ${exampleCls}`);
 const exampleCanvas = await page.locator('#qr-canvas').evaluate((canvas) => canvas.toDataURL('image/png'));
 if (!exampleCanvas.startsWith('data:image/png')) throw new Error('example button did not draw a QR');
 
@@ -279,19 +303,15 @@ await page.waitForTimeout(250);
 const qrPng = await page.locator('#qr-canvas').evaluate((canvas) => canvas.toDataURL('image/png'));
 
 await page.click('#tab-structured');
-await page.click('#wifi-example');
 await page.waitForFunction(() => (document.getElementById('structured-payload')?.textContent || '').includes('QRLocal-Guest'));
-await assertNoHangul('wifi-example');
+await assertNoHangul('structured-wifi');
 await page.click('[data-kind="vcard"]');
-await page.click('#vcard-example');
-await page.waitForFunction(() => (document.getElementById('structured-payload')?.textContent || '').includes('Sample Contact'));
-await assertNoHangul('vcard-example');
+await page.waitForFunction(() => (document.getElementById('structured-payload')?.textContent || '').includes('Jin Kim'));
+await assertNoHangul('structured-vcard');
 await page.waitForTimeout(200);
 
 await page.click('#tab-barcode');
-await page.click('#barcode-example');
-await page.waitForFunction(() => (document.getElementById('barcode-value')?.value || '') === 'QRLocal-128');
-await assertNoHangul('barcode-example');
+await assertNoHangul('barcode-default');
 await page.fill('#barcode-value', '590123412345');
 await page.selectOption('#barcode-format', 'EAN13');
 await page.waitForTimeout(200);
@@ -299,10 +319,10 @@ const barcodeStatus = await page.locator('#barcode-status').textContent();
 if (!barcodeStatus?.toLowerCase().includes('check')) throw new Error(`barcode status: ${barcodeStatus}`);
 
 await page.click('#tab-bulk');
-await page.click('#bulk-sample');
+await page.fill('#bulk-csv', 'label,content\nLobby Wi-Fi,WIFI:T:WPA;S:QRLocal-Guest;P:localonly1;H:false;;\nFront desk,https://example.com/desk\n');
 await page.waitForSelector('.bulk-item');
 await page.waitForSelector('#bulk-next:not([hidden])');
-await assertNoHangul('bulk-sample');
+await assertNoHangul('bulk-filled');
 const sheetfixCta = await page.locator('#cta-sheetfix').getAttribute('href');
 const devcleanCta = await page.locator('#cta-devclean').getAttribute('href');
 const resultStore = await page.locator('#cta-store-result').getAttribute('href');
@@ -355,12 +375,25 @@ const firstScreenPrimaries = await page.locator('.btn-primary').evaluateAll((nod
 );
 if (firstScreenPrimaries !== 1) throw new Error(`first screen primary CTA count: ${firstScreenPrimaries}`);
 if (await page.locator('.hero-kicker').count()) throw new Error('duplicated brand kicker still present');
+const exampleButtons = await page.locator('#qr-example, #vcard-example, #wifi-example, #barcode-example, #bulk-sample').count();
+if (exampleButtons !== 1) throw new Error(`example entry points: ${exampleButtons}`);
+if (await page.locator('[data-i18n="noNetwork"]').count()) throw new Error('extra gray network badge still present');
 
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(`${origin}/qr-local/?lang=en&tab=qr`, { waitUntil: 'networkidle' });
 await page.click('#qr-example');
 await page.waitForFunction(() => (document.getElementById('qr-payload')?.textContent || '').includes('qrlocal-example'));
+const mobileExampleCls = await measureCls(page);
+clsReport['mobile-en-example'] = Number(mobileExampleCls.toFixed(4));
+if (mobileExampleCls > 0.02) throw new Error(`mobile-en-example CLS ${mobileExampleCls}`);
 await assertResultActionsVisible('qr-preview-card', 'qr-png', 'mobile-en-qr');
+const headerClearance = await page.evaluate(() => {
+  const header = document.querySelector('.topbar')?.getBoundingClientRect();
+  const card = document.getElementById('qr-preview-card')?.getBoundingClientRect();
+  if (!header || !card) return -1;
+  return card.top - header.bottom;
+});
+if (headerClearance < -1) throw new Error(`mobile result card covered by sticky header: ${headerClearance}`);
 await assertNoHangul('mobile-qr-example');
 const undersized = await page.evaluate(() => {
   const nodes = [...document.querySelectorAll('button, .btn, .tab, .file-btn, .kind-btn, .footer a')];

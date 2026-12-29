@@ -76,7 +76,6 @@
           <div class="privacy" id="privacy-badge" data-i18n="privacyBadge">100% 로컬 처리 · 만료 없는 정적 QR · 서버 전송 0건</div>
         </div>
         <div class="top-actions">
-          <span class="badge" data-i18n="noNetwork">실행 중 네트워크 요청 없음</span>
           <div class="lang-switch" role="group" aria-label="Language">
             <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
             <button type="button" id="lang-ko" data-lang="ko" aria-pressed="true">KR</button>
@@ -88,7 +87,7 @@
     <main class="wrap">
       <section class="hero">
         <h1 data-i18n="headline">만료 없는 정적 QR을 바로 만드세요</h1>
-        <p data-i18n="tagline">URL·Wi-Fi·명함을 이 브라우저에서만 그립니다. 가입과 업로드는 없습니다.</p>
+        <p data-i18n="tagline">URL·Wi-Fi·명함을 이 브라우저에서만 그립니다.</p>
         <ul class="trust-row">
           <li data-i18n="trustLocal">이 기기에만 처리</li>
           <li data-i18n="trustNoSignup">가입 없음</li>
@@ -187,9 +186,6 @@
           <div class="layout layout-spaced">
             <div class="stack">
               <div class="stack" data-kind-form="wifi">
-                <div class="toolbar toolbar-single">
-                  <button class="btn btn-ghost" id="wifi-example" type="button" data-i18n="tryWifiExample">Wi-Fi 예시 넣기</button>
-                </div>
                 <div class="field"><label for="wifi-ssid" data-i18n="ssid">네트워크 이름(SSID)</label><input id="wifi-ssid" type="text" value="QRLocal-Guest" /></div>
                 <div class="grid-2">
                   <div class="field">
@@ -205,9 +201,6 @@
                 <label class="check"><input id="wifi-hidden" type="checkbox" /><span data-i18n="hidden">숨김 네트워크</span></label>
               </div>
               <div class="stack" data-kind-form="vcard" hidden>
-                <div class="toolbar toolbar-single">
-                  <button class="btn btn-ghost" id="vcard-example" type="button" data-i18n="tryVcardExample">명함 예시 넣기</button>
-                </div>
                 <div class="field"><label for="vcard-name" data-i18n="name">이름</label><input id="vcard-name" type="text" value="Jin Kim" /></div>
                 <div class="grid-2">
                   <div class="field"><label for="vcard-phone" data-i18n="phone">전화</label><input id="vcard-phone" type="tel" value="+82 10-1234-5678" /></div>
@@ -274,9 +267,6 @@
                   <input id="barcode-value" type="text" value="QRLocal-128" />
                 </div>
               </div>
-              <div class="toolbar toolbar-single">
-                <button class="btn btn-ghost" id="barcode-example" type="button" data-i18n="tryBarcodeExample">바코드 예시 넣기</button>
-              </div>
               <div class="grid-3">
                 <div class="field"><label for="barcode-width" data-i18n="barWidth">막대 너비</label><input id="barcode-width" type="number" min="1" max="6" value="2" /></div>
                 <div class="field"><label for="barcode-height" data-i18n="barHeight">막대 높이</label><input id="barcode-height" type="number" min="40" max="240" value="100" /></div>
@@ -306,9 +296,8 @@
               <label for="bulk-csv" data-i18n="csvPaste">CSV 행</label>
               <textarea id="bulk-csv" data-i18n-placeholder="csvPh"></textarea>
             </div>
-            <div class="toolbar toolbar-pair">
+            <div class="toolbar toolbar-single">
               <label class="file-btn"><span data-i18n="uploadCsv">CSV 올리기</span><input id="bulk-file" type="file" accept=".csv,text/csv,text/plain" hidden /></label>
-              <button class="btn btn-ghost" id="bulk-sample" type="button" data-i18n="loadSample">샘플 넣기</button>
             </div>
             <p class="status" id="bulk-status"></p>
             <div class="preview-card" id="bulk-preview-card">

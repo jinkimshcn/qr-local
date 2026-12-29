@@ -95,8 +95,10 @@ describe('home page static HTML', () => {
   it('ships a benefit headline, example actions, and local trust chips', () => {
     expect(html).toContain('data-i18n="headline"');
     expect(html).toContain('id="qr-example"');
-    expect(html).toContain('id="vcard-example"');
+    expect(html).not.toContain('id="vcard-example"');
+    expect(html).not.toContain('id="bulk-sample"');
     expect(html).not.toContain('hero-kicker');
+    expect(html).not.toContain('data-i18n="noNetwork"');
     expect(html).toContain('id="qr-preview-card"');
     expect(html).toContain('data-i18n="trustNoSignup"');
     expect(html).toContain('connect-src \'none\'');
