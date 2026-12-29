@@ -4,7 +4,7 @@ export const STRINGS = {
   en: {
     brand: 'QRLocal',
     headline: 'Make a static QR that never expires',
-    tagline: 'Paste a URL, Wi-Fi, or card. Drawn here.',
+    tagline: 'Create a link, Wi-Fi, or card QR in your browser.',
     trustLocal: 'On this device',
     trustNoSignup: 'No signup',
     trustNeverExpires: 'Never expires',
@@ -127,7 +127,7 @@ export const STRINGS = {
   ko: {
     brand: 'QRLocal',
     headline: '만료 없는 정적 QR을 바로 만드세요',
-    tagline: 'URL·Wi-Fi·명함을 이 브라우저에서만 그립니다.',
+    tagline: '이 브라우저에서 URL·Wi-Fi·명함 QR을 만듭니다.',
     trustLocal: '이 기기에만 처리',
     trustNoSignup: '가입 없음',
     trustNeverExpires: '정적 코드 · 만료 없음',

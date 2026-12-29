@@ -9,6 +9,7 @@ describe('i18n strings', () => {
   it('includes first-screen and example copy in both languages', () => {
     for (const lang of ['en', 'ko'] as const) {
       expect(STRINGS[lang].headline.length).toBeGreaterThan(8);
+      expect(STRINGS[lang].tagline.length).toBeGreaterThan(12);
       expect(STRINGS[lang].tryExample.length).toBeGreaterThan(3);
       expect(STRINGS[lang].tryExample.length).toBeGreaterThan(3);
       expect(STRINGS[lang].previewEmpty.length).toBeGreaterThan(8);
