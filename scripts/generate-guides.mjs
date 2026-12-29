@@ -41,7 +41,7 @@ function renderGuide(guide) {
   const privacy =
     guide.lang === 'ko'
       ? '100% 로컬 처리 · 만료 없는 정적 QR · 서버 전송 0건'
-      : '100% Local · Static QR Never Expires · Zero Server Uploads';
+      : '100% Local · Never Expires · No Uploads';
 
   return `<!DOCTYPE html>
 <html lang="${guide.lang}">

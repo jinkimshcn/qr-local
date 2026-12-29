@@ -165,7 +165,23 @@ function currentQrOptions(): QrOptions {
 const SAMPLE_QR_TEXT = 'https://example.com/qrlocal-example';
 
 function revealOutput(id: string): void {
-  $(id).scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'auto' });
+  const card = $(id);
+  const headerBottom = document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0;
+  const resultBits = [card.querySelector('canvas'), card.querySelector('.btn-primary')].filter(
+    (node): node is HTMLElement => node instanceof HTMLElement
+  );
+  const resultVisible =
+    resultBits.length > 0 &&
+    resultBits.every((node) => {
+      const rect = node.getBoundingClientRect();
+      return rect.height > 0 && rect.top >= headerBottom - 1 && rect.bottom <= window.innerHeight + 1;
+    });
+  if (resultVisible) return;
+  if (window.matchMedia('(min-width: 861px)').matches) {
+    document.getElementById('tool')?.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'auto' });
+    return;
+  }
+  card.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'auto' });
 }
 
 function setQrPreviewState(state: 'ready' | 'empty' | 'error'): void {

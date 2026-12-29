@@ -4,11 +4,11 @@ export const STRINGS = {
   en: {
     brand: 'QRLocal',
     headline: 'Make a static QR that never expires',
-    tagline: 'Paste a URL, Wi-Fi login, or card. The code is drawn in this browser.',
+    tagline: 'Paste a URL, Wi-Fi, or card. Drawn here.',
     trustLocal: 'On this device',
     trustNoSignup: 'No signup',
     trustNeverExpires: 'Never expires',
-    privacyBadge: '100% Local · Static QR Never Expires · Zero Server Uploads',
+    privacyBadge: '100% Local · Never Expires · No Uploads',
     skip: 'Skip to tool',
     langSwitch: 'Korean',
     tabQr: 'URL & Text QR',

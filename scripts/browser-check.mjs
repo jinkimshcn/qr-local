@@ -198,6 +198,17 @@ async function verifyHome({ viewport, path, lang, label }) {
     if (await page.locator('.hero .badge, .hero-kicker, [data-i18n="noNetwork"]').count()) {
       throw new Error(`${label} extra hero trust badge still present`);
     }
+    const badgeGap = await page.evaluate(() => {
+      const badge = document.getElementById('privacy-badge');
+      if (!badge) return 0;
+      const range = document.createRange();
+      range.selectNodeContents(badge);
+      const text = range.getBoundingClientRect();
+      return Math.min(badge.getBoundingClientRect().left, innerWidth - badge.getBoundingClientRect().right, innerWidth - text.right);
+    });
+    if (badgeGap < 16) throw new Error(`${label} header badge right gap ${badgeGap}px`);
+    const canvasTop = await page.locator('#qr-canvas').evaluate((node) => node.getBoundingClientRect().top);
+    if (canvasTop >= 844) throw new Error(`${label} QR preview starts below the first screen: ${canvasTop}`);
   }
 
   cookies.push(...(await context.cookies()));
@@ -273,6 +284,12 @@ if (!exampleReady) throw new Error('example button did not restore the ready pre
 const exampleCls = await measureCls(page);
 clsReport['desktop-en-example'] = Number(exampleCls.toFixed(4));
 if (exampleCls > 0.02) throw new Error(`desktop-en-example CLS ${exampleCls}`);
+const desktopScroll = await page.evaluate(() => ({
+  scrollY: window.scrollY,
+  h1Top: document.querySelector('.hero h1')?.getBoundingClientRect().top ?? -1
+}));
+if (desktopScroll.scrollY > 1) throw new Error(`desktop example scrolled ${desktopScroll.scrollY}px`);
+if (desktopScroll.h1Top < 64) throw new Error(`desktop example cut the H1: ${desktopScroll.h1Top}`);
 const exampleCanvas = await page.locator('#qr-canvas').evaluate((canvas) => canvas.toDataURL('image/png'));
 if (!exampleCanvas.startsWith('data:image/png')) throw new Error('example button did not draw a QR');
 

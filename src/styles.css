@@ -57,9 +57,19 @@ img, canvas, svg { max-width: 100%; }
 }
 .trust-row li, .badge, .ready-pill { word-break: keep-all; }
 .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-.topbar .badge, .meta {
+.topbar .badge {
   font-family: var(--mono); border: 1px solid var(--line); color: var(--muted);
   background: #0d1118; border-radius: 999px; padding: 3px 8px; font-size: 12px;
+}
+.meta {
+  display: block;
+  font-family: var(--mono);
+  color: var(--muted);
+  font-size: 12px;
+  border: 0;
+  background: none;
+  padding: 0;
+  border-radius: 0;
 }
 .lang-switch { display: flex; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
 .lang-switch button, .lang-btn, .btn, .tab, .file-btn, .kind-btn {
@@ -97,14 +107,10 @@ html[lang="ko"] :is(h1, h2, h3, p, .privacy, .badge, .trust-row li, .lead, label
 .layout-spaced { margin-top: 14px; }
 .layout-qr {
   grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
-  grid-template-areas:
-    "composer preview"
-    "advanced preview";
   align-items: start;
 }
-.layout-qr .composer { grid-area: composer; }
-.layout-qr .preview-card { grid-area: preview; }
-.layout-qr .advanced { grid-area: advanced; }
+.qr-main { display: grid; gap: 12px; align-content: start; min-width: 0; }
+#tool { scroll-margin-top: 72px; }
 .advanced {
   border: 1px solid var(--line); background: #0d1118; border-radius: 10px; padding: 4px 12px 12px;
 }
@@ -257,7 +263,13 @@ textarea { resize: vertical; min-height: 112px; font-family: var(--mono); font-s
       "composer"
       "preview"
       "advanced";
+    gap: 10px;
   }
+  .qr-main { display: contents; }
+  .layout-qr .composer { grid-area: composer; }
+  .layout-qr .preview-card { grid-area: preview; }
+  .layout-qr .advanced { grid-area: advanced; }
+  #tool { scroll-margin-top: 80px; }
   .topbar { min-height: 72px; max-height: 80px; }
   .topbar-inner {
     display: grid;
@@ -278,14 +290,15 @@ textarea { resize: vertical; min-height: 112px; font-family: var(--mono); font-s
     grid-area: privacy;
     white-space: nowrap; max-width: 100%; min-height: 0;
     font-size: 10px; padding: 2px 8px; justify-self: start;
+    box-sizing: border-box;
   }
   .top-actions, .lang-switch { min-width: 0; }
   .top-actions { grid-area: lang; width: auto; min-height: 44px; justify-content: flex-end; }
   .badge { display: none; }
-  .hero { padding: 12px 0 2px; min-height: 148px; }
-  .hero h1 { max-width: none; font-size: clamp(24px, 7vw, 30px); min-height: 2.4em; }
-  .hero p { min-height: 3em; }
-  .trust-row { min-height: 64px; gap: 6px; align-content: flex-start; }
+  .hero { padding: 8px 0 0; min-height: 0; }
+  .hero h1 { max-width: none; font-size: clamp(24px, 7vw, 30px); min-height: 2.4em; margin-bottom: 6px; }
+  .hero p { min-height: 1.5em; }
+  .trust-row { min-height: 32px; gap: 6px; align-content: flex-start; margin-top: 8px; }
   html { scroll-padding-top: 80px; }
   .preview-card { scroll-margin-top: 80px; }
   .trust-row li { font-size: 11px; padding: 5px 8px; }
@@ -304,10 +317,12 @@ textarea { resize: vertical; min-height: 112px; font-family: var(--mono); font-s
   .toolbar:not(.preview-actions):not(.toolbar-pair):not(.toolbar-single) .file-btn {
     width: 100%;
   }
-  .preview-frame { min-height: 180px; padding: 10px; }
+  .preview-frame { min-height: 168px; padding: 8px; }
   .qr-box { width: min(100%, 200px); }
-  textarea { min-height: 84px; }
-  .tabs { margin: 12px 0 10px; }
+  textarea { min-height: 72px; }
+  .tabs { margin: 8px 0 8px; }
+  .stack { gap: 8px; }
+  .panel { padding: 12px; }
   .tabs, .toolbar, .row, .footer-links, .landing-actions { max-width: 100%; }
 }
 

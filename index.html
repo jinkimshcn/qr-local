@@ -109,15 +109,51 @@
         <section class="panel active" id="panel-qr" data-panel="qr" role="tabpanel" aria-labelledby="tab-qr">
           <p class="lead" data-i18n="qrLead">URL이나 텍스트를 붙여 넣으면 바로 미리보기가 갱신됩니다. 예시를 눌러 결과를 먼저 확인할 수 있습니다.</p>
           <div class="layout layout-qr">
-            <div class="stack composer">
-              <div class="field">
-                <label for="qr-text" data-i18n="content">내용</label>
-                <textarea id="qr-text" data-i18n-placeholder="contentPh" spellcheck="false" autocomplete="off">https://example.com</textarea>
+            <div class="qr-main">
+              <div class="stack composer">
+                <div class="field">
+                  <label for="qr-text" data-i18n="content">내용</label>
+                  <textarea id="qr-text" data-i18n-placeholder="contentPh" spellcheck="false" autocomplete="off">https://example.com</textarea>
+                </div>
+                <div class="toolbar toolbar-single">
+                  <button class="btn btn-ghost" id="qr-example" type="button" data-i18n="tryExample">예시로 바로 보기</button>
+                </div>
+                <p class="status" id="qr-status"></p>
               </div>
-              <div class="toolbar toolbar-single">
-                <button class="btn btn-ghost" id="qr-example" type="button" data-i18n="tryExample">예시로 바로 보기</button>
-              </div>
-              <p class="status" id="qr-status"></p>
+              <details class="advanced">
+                <summary data-i18n="advancedOptions">스타일과 오류 복원</summary>
+                <div class="stack">
+                  <div class="grid-3">
+                    <div class="field">
+                      <label for="qr-ecc" data-i18n="ecc">오류 복원</label>
+                      <select id="qr-ecc">
+                        <option value="L">L · 7%</option>
+                        <option value="M" selected>M · 15%</option>
+                        <option value="Q">Q · 25%</option>
+                        <option value="H">H · 30%</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="qr-fg" data-i18n="fg">전경색</label>
+                      <input id="qr-fg" type="color" value="#111111" />
+                    </div>
+                    <div class="field">
+                      <label for="qr-bg" data-i18n="bg">배경색</label>
+                      <input id="qr-bg" type="color" value="#ffffff" />
+                    </div>
+                  </div>
+                  <div class="grid-2">
+                    <div class="field">
+                      <label for="qr-margin" data-i18n="margin">여백</label>
+                      <input id="qr-margin" type="number" min="0" max="16" value="4" />
+                    </div>
+                    <div class="field">
+                      <label for="qr-badge" data-i18n="badge">가운데 배지</label>
+                      <input id="qr-badge" type="text" maxlength="18" data-i18n-placeholder="badgePh" />
+                    </div>
+                  </div>
+                </div>
+              </details>
             </div>
             <aside class="preview-card" id="qr-preview-card">
               <div class="preview-head">
@@ -137,40 +173,6 @@
               <span class="meta" data-i18n="payload">인코딩된 내용</span>
               <pre class="payload" id="qr-payload"></pre>
             </aside>
-            <details class="advanced">
-              <summary data-i18n="advancedOptions">스타일과 오류 복원</summary>
-              <div class="stack">
-                <div class="grid-3">
-                  <div class="field">
-                    <label for="qr-ecc" data-i18n="ecc">오류 복원</label>
-                    <select id="qr-ecc">
-                      <option value="L">L · 7%</option>
-                      <option value="M" selected>M · 15%</option>
-                      <option value="Q">Q · 25%</option>
-                      <option value="H">H · 30%</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="qr-fg" data-i18n="fg">전경색</label>
-                    <input id="qr-fg" type="color" value="#111111" />
-                  </div>
-                  <div class="field">
-                    <label for="qr-bg" data-i18n="bg">배경색</label>
-                    <input id="qr-bg" type="color" value="#ffffff" />
-                  </div>
-                </div>
-                <div class="grid-2">
-                  <div class="field">
-                    <label for="qr-margin" data-i18n="margin">여백</label>
-                    <input id="qr-margin" type="number" min="0" max="16" value="4" />
-                  </div>
-                  <div class="field">
-                    <label for="qr-badge" data-i18n="badge">가운데 배지</label>
-                    <input id="qr-badge" type="text" maxlength="18" data-i18n-placeholder="badgePh" />
-                  </div>
-                </div>
-              </div>
-            </details>
           </div>
         </section>
 
